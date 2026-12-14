@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포인트 오목</title>
+<meta name="claude:search" content="폰 한 대로 둘이 번갈아 하는 포인트 오목. 19줄 바둑판에서 한 사람이 연속된 세 점을 고르면, 둘이 포인트를 몰래 나눠 걸고 더 많이 건 쪽의 돌이 놓인다. 상대에게 화면을 가리는 넘기기 화면이 있고, 정확히 다섯 개를 먼저 이으면 이긴다. 데블스 플랜 스타일의 입찰 오목.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--gold:#f5b83d;--wood:#dcb46c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid var(--red)}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+h1 b{color:var(--red);font-weight:400}
+header p{margin:0;color:#a3aabb;font-size:15px}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:10px;width:100%;max-width:min(100%,calc(100vh - 60px));margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#stat{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#stat .st{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #888}
+#stat b{font-size:20px;font-weight:900}
+#stat small{margin-left:auto;color:var(--sub);font-size:14px}
+#msg{margin:4px 0 0;color:var(--sub)}
+#bs{overflow:auto;border-radius:14px;background:var(--wood);-webkit-overflow-scrolling:touch}
+svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+#bet{display:none;gap:10px}
+.bl{display:grid;grid-template-columns:44px 1fr 56px 64px 56px;align-items:center;gap:8px}
+.bl .tag{width:40px;height:40px;border-radius:10px;background:var(--gold);color:#151821;display:grid;place-items:center;font:400 22px "Black Han Sans"}
+.bl .v{font:900 30px "Noto Sans KR";text-align:center}
+.bl button{font-size:26px;min-height:52px;padding:0}
+.bl span{color:var(--sub);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sum div{background:var(--bg);border-radius:10px;padding:6px}
+.sum small{display:block;color:var(--sub);font-size:13px}
+.sum strong{font-size:22px}
+#cover,#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px}
+#cover{background:#0d0f15}
+#cover div,#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
+#cover .big{width:110px;height:110px;border-radius:50%;margin:0 auto 18px;border:4px solid #555}
+#cover h2,#over h2{font:400 34px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
+#cover p{color:#a3aabb;margin:0 0 22px}
+#cover button{width:100%;min-height:60px;font-size:18px}
+#over{background:rgba(13,15,21,.94);overflow:auto;place-items:start center}
+#over>div{margin:auto;padding:20px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 18px}
+td,th{padding:6px 4px;border-bottom:1px solid #2a2f3d;text-align:center}
+th{color:#a3aabb;font-weight:400}
+h3{font-size:17px;margin:0 0 6px}
+ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}.bl{grid-template-columns:40px 1fr 52px 56px 52px}}
+.emb header{display:none}
+</style><script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1><b>포인트</b> 오목</h1><p>세 점을 고르고, 포인트를 몰래 걸고, 더 많이 건 쪽이 돌을 놓는 오목</p></div></header>
+<main>
+<section>
+  <div class="box"><div id="stat"><span class="st"></span><b></b><small></small></div><p id="msg"></p></div>
+  <div id="bs"><svg id="b" viewBox="0 0 780 780" aria-label="오목판"></svg></div>
+  <div id="ctl" class="row">
+    <button id="zoom">판 크게 보기</button>
+    <button id="clr">선택 지우기</button>
+    <button id="ok" class="go">세 점 확정</button>
+  </div>
+  <div id="bet" class="box">
+    <div class="sum"><div><small>가진 포인트</small><strong id="have">0</strong></div><div><small>남김</small><strong id="left">0</strong></div><div><small>다음 라운드로</small><strong id="carry">0</strong></div></div>
+    <div id="rows"></div>
+    <button id="sub" class="go">몰래 제출하기</button>
+  </div>
+  <div class="row"><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>19줄 판, 흑과 백 두 사람이 해요.</li>
+    <li><b>선택</b>: 그 라운드의 선택 플레이어가 가로·세로·대각선으로 이어진 빈 점 3개(A·B·C)를 골라요. 흑부터 시작해 번갈아 맡아요.</li>
+    <li><b>베팅</b>: 라운드마다 둘 다 10포인트를 받아요. 세 점에 각각 1 이상을 몰래 걸어요.</li>
+    <li><b>착수</b>: 점마다 더 많이 건 사람의 돌이 놓여요. 같으면 선택 플레이어가 아닌 사람의 돌이에요.</li>
+    <li><b>이월</b>: 남긴 포인트의 절반(버림)이 다음 라운드로 넘어가요. 예: 3·1·1을 걸면 5가 남고 2가 넘어가 다음엔 12포인트.</li>
+    <li>건 포인트와 남은 포인트는 상대에게 안 보여요. 게임이 끝나면 전부 공개돼요.</li>
+    <li>세 돌이 다 놓인 뒤 판정해요. 정확히 5개를 한 줄로 이으면 승리(육목은 인정 안 됨). 둘 다 만들면 오목 수가 많은 쪽이 이기고, 같으면 무승부예요.</li>
+  </ul>
+  <p class="note">방송(시즌3 결승) 자막을 정리한 팬 자료를 따랐어요. 90초 제한은 뺐어요.</p>
+</aside>
+</main>
+<div id="cover"><div><div class="big" id="cvS"></div><h2 id="cvT"></h2><p id="cvP"></p><button class="go" id="cvB"></button></div></div>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP" style="color:#cfd4e0;margin:0"></p><table id="ovH"></table><div class="row"><button id="ovV">판 보기</button><button class="go" id="ovB">새 게임</button></div></div></div>
+<script>
+{
+const N=19,G=40,P=30;let NM={1:'흑',2:'백'};const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는']}[t][has?0:1]);};const X0=0,FILL={1:'#16181d',2:'#f6f4ee'},L='ABC';
+const DIRS=[[0,1],[1,0],[1,1],[1,-1]],D8=[...DIRS,...DIRS.map(([a,b])=>[-a,-b])];
+const $=id=>document.getElementById(id),svg=$('b');
+let S,zoom=1;
+
+function init(){
+  S={bd:Array(N*N).fill(0),round:1,sel:1,carry:{1:0,2:0},pts:{1:10,2:10},spots:[],first:null,
+     phase:'select',order:[],bi:0,bets:{},draft:[1,1,1],hist:[],last:[],msg:'',over:null};
+  startRound();
+}
+const idx=(r,c)=>r*N+c,inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
+function ends(f){
+  const r=f/N|0,c=f%N,o=[];
+  for(const[dr,dc]of D8){const m=[r+dr,c+dc],e=[r+2*dr,c+2*dc];
+    if(inb(...e)&&!S.bd[idx(...m)]&&!S.bd[idx(...e)])o.push([idx(...m),idx(...e)]);}
+  return o;
+}
+const anyTriple=()=>S.bd.some((v,i)=>!v&&ends(i).length);
+function startRound(){
+  for(const p of[1,2])S.pts[p]=10+S.carry[p];
+  S.spots=[];S.first=null;S.phase='select';
+  if(!anyTriple()){S.over={w:0,why:'이어진 빈 세 점이 더 없어 무승부예요.'};S.phase='over';}
+  render();
+}
+function lines(p){
+  let n=0;
+  for(const[dr,dc]of DIRS)for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(S.bd[idx(r,c)]!=p)continue;
+    if(inb(r-dr,c-dc)&&S.bd[idx(r-dr,c-dc)]==p)continue;
+    let k=0,rr=r,cc=c;while(inb(rr,cc)&&S.bd[idx(rr,cc)]==p){k++;rr+=dr;cc+=dc;}
+    if(k==5)n++;
+  }
+  return n;
+}
+function tap(i){
+  if(S.phase!='select'||S.bd[i])return;
+  if(S.spots.length==3){S.spots=[];S.first=null;}
+  if(S.first==null){S.first=i;return render();}
+  if(i==S.first){S.first=null;return render();}
+  const e=ends(S.first).find(([m,en])=>en==i);
+  if(e){S.spots=[S.first,e[0],e[1]];}
+  else S.first=i;
+  render();
+}
+function confirmSpots(){
+  if(S.spots.length!=3)return;
+  const o=3-S.sel;S.order=[S.sel,o];S.bi=0;S.bets={};
+  cover(S.sel,`${NM[S.sel]} 베팅 차례`,`${j(NM[o],'은')} 화면을 보지 마세요.`,`${j(NM[S.sel],'이')} 볼게요`,()=>openBet());
+}
+function openBet(){S.phase='bet';S.draft=[1,1,1];render();$('bet').scrollIntoView({block:'end'});}
+function submitBet(){
+  const p=S.order[S.bi],sum=S.draft.reduce((a,b)=>a+b,0);
+  if(sum>S.pts[p]||S.draft.some(v=>v<1))return;
+  S.bets[p]=[...S.draft];S.bi++;S.phase='wait';render();
+  if(S.bi<2){const q=S.order[1];cover(q,`${NM[q]}에게 폰을 넘기세요`,`${j(NM[p],'은')} 화면을 보지 마세요.`,`${j(NM[q],'이')} 볼게요`,()=>openBet());}
+  else cover(0,'둘 다 걸었어요','폰을 가운데 두고 함께 보세요.','착수 결과 보기',()=>resolve());
+}
+function resolve(){
+  const o=3-S.sel,won=[];
+  S.spots.forEach((s,k)=>{const a=S.bets[S.sel][k],b=S.bets[o][k],w=a>b?S.sel:o;S.bd[s]=w;won.push(w);});
+  const left={};for(const p of[1,2]){left[p]=S.pts[p]-S.bets[p].reduce((a,b)=>a+b,0);S.carry[p]=Math.floor(left[p]/2);}
+  S.hist.push({r:S.round,sel:S.sel,pts:{...S.pts},bets:{1:S.bets[1],2:S.bets[2]},won,left});
+  S.last=[...S.spots];S.spots=[];S.first=null;
+  S.msg=won.map((w,k)=>`${L[k]} ${NM[w]}`).join(' · ')+' 돌이 놓였어요.';
+  const w1=lines(1),w2=lines(2);
+  if(w1||w2){
+    const w=w1>w2?1:w2>w1?2:0;
+    S.over={w,why:w?`${j(NM[w],'이')} 오목을 만들었어요.`+(w1&&w2?` (오목 ${w1} : ${w2})`:''):`둘 다 오목 ${w1}개라 무승부예요.`};
+    S.phase='over';
+    try{parent!==self&&parent.postMessage({type:'result',game:'omok',w:w?w-1:-1},'*');}catch(e){}
+    return render();
+  }
+  S.round++;S.sel=3-S.sel;startRound();
+  $('stat').scrollIntoView({block:'start'});
+}
+function cover(p,t,d,b,fn){
+  $('cvS').style.background=p?FILL[p]:'linear-gradient(90deg,#16181d 50%,#f6f4ee 50%)';
+  $('cvT').textContent=t;$('cvP').textContent=d;$('cvB').textContent=b;
+  $('cover').style.display='grid';
+  $('cvB').onclick=()=>{$('cover').style.display='none';fn();};
+}
+
+function render(){
+  if(S.over)SV('sv-omok',null);else if(S.phase=='select')SV('sv-omok',S);
+  const x=c=>P+c*G;
+  let h=`<rect width="780" height="780" fill="#dcb46c"/>`;
+  for(let i=0;i<N;i++)h+=`<line x1="${x(0)}" y1="${x(i)}" x2="${x(18)}" y2="${x(i)}" stroke="#5a4222" stroke-width="1.6"/><line x1="${x(i)}" y1="${x(0)}" x2="${x(i)}" y2="${x(18)}" stroke="#5a4222" stroke-width="1.6"/>`;
+  for(const r of[3,9,15])for(const c of[3,9,15])h+=`<circle cx="${x(c)}" cy="${x(r)}" r="5" fill="#5a4222"/>`;
+  const sc=FILL[S.sel];
+  if(S.phase=='select'&&S.first!=null&&S.spots.length<3)for(const[,e]of ends(S.first))h+=`<circle cx="${x(e%N)}" cy="${x(e/N|0)}" r="9" fill="${S.sel==1?'#16181d':'#fff'}" stroke="#16181d" stroke-width="2" opacity=".75"/>`;
+  S.bd.forEach((v,i)=>{if(!v)return;const cx=x(i%N),cy=x(i/N|0);
+    h+=`<circle cx="${cx+1.5}" cy="${cy+2}" r="18" fill="rgba(0,0,0,.25)"/><circle cx="${cx}" cy="${cy}" r="18" fill="${FILL[v]}" stroke="${v==1?'#000':'#9a9486'}" stroke-width="1.5"/>`;
+    const k=S.last.indexOf(i);
+    if(k>=0&&S.phase!='bet'&&S.spots.length==0)h+=`<text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="19" font-family="Black Han Sans" fill="${v==1?'#f5b83d':'#c2410c'}">${L[k]}</text>`;
+  });
+  const sp=S.spots.length==3?S.spots:S.first!=null?[S.first]:[];
+  sp.forEach((s,k)=>{const cx=x(s%N),cy=x(s/N|0);
+    h+=`<circle cx="${cx}" cy="${cy}" r="17" fill="#f5b83d" stroke="#151821" stroke-width="2.5"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="20" font-family="Black Han Sans" fill="#151821">${S.spots.length==3?L[k]:'A'}</text>`;});
+  svg.innerHTML=h;
+  svg.style.width=zoom*100+'%';
+
+  const st=document.querySelector('#stat .st');
+  st.style.background=FILL[S.sel];
+  document.querySelector('#stat b').textContent=`${S.round}라운드 · 선택: ${NM[S.sel]}`;
+  document.querySelector('#stat small').textContent='동점이면 '+NM[3-S.sel];
+  const hint={select:S.spots.length==3?'이 세 점으로 할까요? 확정을 누르세요.':S.first!=null?'점이 찍힌 곳 중 셋째 점을 고르세요(가운데는 자동).':`${j(NM[S.sel],'이')} 이어진 빈 세 점의 첫 점을 누르세요.`,
+    bet:`${NM[S.order[S.bi]]}: A·B·C에 몰래 거세요. 각 1 이상.`,wait:'',over:'게임이 끝났어요.'}[S.phase]||'';
+  $('msg').textContent=(S.msg&&S.phase=='select'?S.msg+' ':'')+hint;
+  $('ctl').style.display=S.phase=='select'?'flex':'none';
+  $('ok').disabled=S.spots.length!=3;
+  $('zoom').textContent=zoom>1?'판 작게 보기':'판 크게 보기';
+  $('bet').style.display=S.phase=='bet'?'grid':'none';
+  if(S.phase=='bet')drawBet();
+  if(S.over&&!S.shown){S.shown=1;showOver();}else if(!S.over)$('over').style.display='none';
+  if(S.over){$('msg').textContent=(S.over.w?NM[S.over.w]+' 승리! ':'무승부. ')+'새 게임으로 다시 해요.';}
+}
+function drawBet(){
+  const p=S.order[S.bi],have=S.pts[p],sum=S.draft.reduce((a,b)=>a+b,0),left=have-sum;
+  $('have').textContent=have;$('left').textContent=left;$('carry').textContent=left>=0?Math.floor(left/2):'-';
+  $('rows').innerHTML=S.draft.map((v,k)=>`<div class="bl"><div class="tag">${L[k]}</div><span>${k==0?'첫':k==1?'가운데':'끝'} 점</span><button data-k="${k}" data-d="-1" aria-label="${L[k]} 빼기">−</button><div class="v">${v}</div><button data-k="${k}" data-d="1" aria-label="${L[k]} 더하기">+</button></div>`).join('');
+  $('sub').disabled=left<0;
+  $('sub').textContent=left<0?'포인트가 모자라요':`${NM[p]} 몰래 제출하기`;
+}
+function showOver(){
+  const o=S.over;
+  $('ovT').textContent=o.w?`${NM[o.w]} 승리!`:'무승부';
+  $('ovP').textContent=o.why+' 이제 모든 베팅을 공개해요.';
+  $('ovH').innerHTML=`<tr><th>R</th><th>선택</th><th>${NM[1]}(흑)</th><th>${NM[2]}(백)</th><th>돌</th></tr>`+
+    S.hist.map(h=>`<tr><td>${h.r}</td><td>${NM[h.sel]}</td><td>${h.bets[1].join('·')}<br><small>${h.pts[1]}중</small></td><td>${h.bets[2].join('·')}<br><small>${h.pts[2]}중</small></td><td>${h.won.map(w=>NM[w]).join('')}</td></tr>`).join('');
+  $('over').style.display='grid';
+}
+
+svg.addEventListener('click',e=>{
+  const r=svg.getBoundingClientRect(),k=780/r.width;
+  const c=Math.round(((e.clientX-r.left)*k-P)/G),rr=Math.round(((e.clientY-r.top)*k-P)/G);
+  if(inb(rr,c))tap(idx(rr,c));
+});
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=+b.dataset.k;S.draft[k]=Math.max(1,S.draft[k]+ +b.dataset.d);drawBet();
+});
+$('ok').onclick=confirmSpots;
+$('sub').onclick=submitBet;
+$('clr').onclick=()=>{S.spots=[];S.first=null;render();};
+$('zoom').onclick=()=>{zoom=zoom>1?1:1.9;render();};
+let arm,t;$('newg').onclick=()=>{
+  if(arm||!S.hist.length){clearTimeout(t);arm=0;$('newg').textContent='새 게임';return init();}
+  arm=1;$('newg').textContent='한 번 더 누르면 새 게임';t=setTimeout(()=>{arm=0;$('newg').textContent='새 게임';},2500);
+};
+$('ovB').onclick=()=>init();
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NM={1:d.names[0],2:d.names[1]};render();}});
+$('ovV').onclick=()=>{$('over').style.display='none';};
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+{const d=LD('sv-omok');if(d&&!d.over&&d.phase=='select'){S=d;render();}else init();}
+}
+</script>
+</body>
+</html>

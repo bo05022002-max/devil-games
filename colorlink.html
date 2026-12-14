@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컬러 링크</title>
+<meta name="claude:search" content="폰 한 대로 둘이 번갈아 하는 컬러 링크. 칸 판에 알파벳 색 말을 두 개씩 놓으며, 같은 글자끼리 겹치지 않는 6칸 이상의 길로 이어질 수 있어야 한다. 이을 수 없다고 보면 불가능을 선언하고, 상대는 손가락으로 길을 그어 증명한다. 넘버링크 퍼즐을 둘이 겨루는 데블스 플랜 스타일 게임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid var(--red)}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+h1 b{background:linear-gradient(90deg,#e6194b,#f58231,#ffe119,#3cb44b,#4363d8,#911eb4);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+header p{margin:0;color:#a3aabb;font-size:15px}
+.emb header{display:none}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:10px;width:100%;max-width:min(100%,calc(100vh - 40px));margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#top b{font-size:20px;font-weight:900}
+#sc{margin-left:auto;display:flex;gap:6px;font-weight:900}
+#sc span{padding:2px 10px;border-radius:8px;color:#fff;font-size:15px}
+#msg{margin:4px 0 0;color:var(--sub)}
+#msg.bad{color:var(--red);font-weight:700}
+#clock{font:900 18px "Noto Sans KR";color:var(--red)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}
+#pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#pal button{min-height:46px;padding:0;font:400 22px "Black Han Sans",sans-serif;border:3px solid transparent;position:relative}
+#pal button.on{border-color:var(--ink);transform:translateY(-2px)}
+#pal button small{position:absolute;right:3px;bottom:0;font:700 11px "Noto Sans KR"}
+#pal button:disabled{opacity:.18}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button.warn{background:#151821;color:#fff;border-color:#151821}
+:root[data-theme=dark] button.warn{background:#eef0f6;color:#151821}
+#choose{display:none;text-align:center}
+#choose h2{font:400 26px "Black Han Sans",sans-serif;margin:0 0 6px}
+#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;background:rgba(13,15,21,.92);padding:20px}
+#over div{max-width:400px;width:100%;text-align:center;color:#fff}
+#over h2{font:400 38px/1.1 "Black Han Sans",sans-serif;margin:0 0 8px}
+#over p{color:#cfd4e0;margin:0 0 16px}
+h3{font-size:17px;margin:0 0 6px}
+ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+select{font:700 15px "Noto Sans KR";min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}}
+@media(prefers-reduced-motion:reduce){#pal button.on{transform:none}}
+</style>
+<script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1><b>컬러</b> 링크</h1><p>같은 글자끼리 이어질 수 있게 말을 놓고, 못 잇겠으면 불가능 선언</p></div></header>
+<main>
+<section>
+  <div class="box"><div id="top"><b id="who"></b><span id="clock"></span><div id="sc"></div></div><p id="msg"></p></div>
+  <div class="box" id="choose"><h2 id="chT"></h2><p class="note" id="chP"></p><div class="row"><button class="go" id="chF">먼저 할게요</button><button id="chS">나중에 할게요</button></div></div>
+  <svg id="b" aria-label="컬러 링크 판"></svg>
+  <div id="pal"></div>
+  <div class="row" id="act"></div>
+  <div class="row"><select id="size" aria-label="판 크기"><option value="10">10×10 판</option><option value="8">8×8 판</option><option value="7">7×7 판</option></select><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>글자(A~N) 14가지, 글자마다 말 2개씩 있어요. 같은 글자 두 말은 언젠가 <b>길</b>로 이어져야 해요.</li>
+    <li>길은 가로·세로 옆 칸으로만 가고, 다른 길이나 다른 말을 지나갈 수 없어요. 양 끝 말을 포함해 <b>6칸 이상</b>이어야 해요.</li>
+    <li>라운드 첫 차례는 말 <b>1개</b>, 그다음부터는 차례마다 <b>서로 다른 글자 2개</b>를 놓아요. 누가 연 글자든 짝은 누구나 놓을 수 있어요.</li>
+    <li>판에 미리 놓인 검정 X·흰 Y도 이어져야 해요.</li>
+    <li>놓을 때는 아무도 검사하지 않아요. 이제 다 이을 수 없다고 보면 내 차례에 놓는 대신 <b>불가능 선언</b>!</li>
+    <li>선언되면 방금 놓은 사람이 5분 안에 짝 없는 말의 짝을 놓고, 손가락으로 모든 길을 그어 <b>증명</b>해요. 성공하면 증명한 사람, 실패나 포기면 선언한 사람이 1점.</li>
+    <li>라운드마다 판이 새로 나와요. 진 사람이 다음 라운드의 선후를 골라요. 먼저 3점이면 승리(최대 5라운드).</li>
+  </ul>
+  <p class="note">방송 자막을 정리한 팬 자료를 따랐어요. 방송 판의 크기와 배치는 공개되지 않아서 판은 새로 만들었어요. 놓기 3분 제한은 뺐어요.</p>
+</aside>
+</main>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="go" id="ovB" style="width:100%">새 게임</button></div></div>
+<script>
+{
+const LET='ABCDEFGHIJKLMN';
+const COL={A:'#e6194b',B:'#3cb44b',C:'#4363d8',D:'#f58231',E:'#911eb4',F:'#42d4f4',G:'#f032e6',H:'#bfef45',I:'#fabed4',J:'#469990',K:'#9a6324',L:'#ffe119',M:'#800000',N:'#000075',X:'#111111',Y:'#ffffff'};
+const LIGHT=new Set(['F','H','I','L','Y']);
+const PCOL=['#ef4444','#3b82f6'];
+const PRE={
+ 10:[[['X',2,4],['X',7,5],['Y',4,2],['Y',5,7]],[['X',2,2],['X',7,7]],[['X',0,0],['X',9,9]],[],[['X',4,0],['X',4,9],['Y',5,0],['Y',5,9]]],
+ 8:[[['X',1,3],['X',6,4],['Y',3,1],['Y',4,6]],[['X',2,2],['X',5,5]],[['X',0,0],['X',7,7]],[],[['X',3,0],['X',3,7],['Y',4,0],['Y',4,7]]],
+ 7:[[['X',1,3],['X',5,3],['Y',3,1],['Y',3,5]],[['X',1,1],['X',5,5]],[['X',0,0],['X',6,6]],[],[['X',3,0],['X',3,6]]]};
+let NAME=['빨강','파랑'];
+const $=id=>document.getElementById(id),svg=$('b');
+const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는']}[t][has?0:1]);};
+let S,tick;
+
+function newGame(){
+  const n=+$('size').value;
+  S={n,round:1,score:[0,0],chooser:Math.random()<.5?0:1,coin:true,over:null};
+  startRound();
+}
+function startRound(){
+  const n=S.n;
+  Object.assign(S,{bd:Array(n*n).fill(''),phase:'choose',turn:0,need:1,placed:[],cur:null,lastPlacer:null,declarer:null,prover:null,proofPieces:[],paths:{},active:null,msg:'',bad:false});
+  for(const[l,r,c]of PRE[n][(S.round-1)%5])S.bd[r*n+c]=l;
+  render();
+}
+function choose(first){
+  S.first=first?S.chooser:1-S.chooser;S.turn=S.first;S.phase='place';S.need=1;S.coin=false;
+  S.msg='';S.cur=nextLetter();render();
+}
+const cnt=l=>S.bd.filter(v=>v==l).length;
+const unpaired=()=>LET.split('').filter(l=>cnt(l)==1);
+function nextLetter(){
+  const used=new Set(S.placed.map(i=>S.bd[i]));
+  return LET.split('').find(l=>cnt(l)==1&&!used.has(l))||LET.split('').find(l=>cnt(l)==0&&!used.has(l))||null;
+}
+function canPlaceTurn(){
+  const free=S.bd.filter(v=>!v).length,avail=LET.split('').filter(l=>cnt(l)<2).length;
+  return free>=S.need&&avail>=S.need;
+}
+const nb=(a,b)=>{const n=S.n;return Math.abs((a/n|0)-(b/n|0))+Math.abs(a%n-b%n)==1;};
+function ownerPath(i){for(const l in S.paths)if(S.paths[l].includes(i))return l;return null;}
+
+function down(i,drag){
+  if(S.phase=='place'){
+    if(drag)return;
+    if(S.placed.includes(i)){S.placed=S.placed.filter(x=>x!=i);S.bd[i]='';S.cur=S.cur||nextLetter();return render();}
+    if(S.bd[i])return say('이미 말이 있는 칸이에요.',1);
+    if(S.placed.length>=S.need)return say('이번 차례에 놓을 말을 다 놓았어요. 확정을 누르세요.',1);
+    const l=S.cur;if(!l)return say('아래에서 글자를 먼저 고르세요.',1);
+    if(cnt(l)>=2)return say(l+'는 이미 두 개 다 놓였어요.',1);
+    if(S.placed.some(x=>S.bd[x]==l))return say('한 차례에 같은 글자 두 개는 못 놓아요.',1);
+    S.bd[i]=l;S.placed.push(i);S.cur=S.placed.length<S.need?nextLetter():S.cur;S.msg='';S.bad=false;return render();
+  }
+  if(S.phase=='pair'){
+    if(drag)return;
+    if(S.proofPieces.includes(i)){S.proofPieces=S.proofPieces.filter(x=>x!=i);S.bd[i]='';return render();}
+    if(S.bd[i])return;
+    const l=S.cur;if(!l||cnt(l)!=1)return say('짝을 놓을 글자를 고르세요.',1);
+    S.bd[i]=l;S.proofPieces.push(i);S.cur=unpaired()[0]||null;
+    if(!unpaired().length){S.phase='draw';S.msg='이제 말에서 시작해 손가락으로 길을 그으세요.';}
+    return render();
+  }
+  if(S.phase=='draw'){
+    const v=S.bd[i],l=S.active,p=l&&S.paths[l];
+    if(p){
+      const k=p.indexOf(i),end=p[p.length-1],done=p.length>1&&S.bd[end]==l;
+      if(k>=0&&k<p.length-1&&!(v&&!drag&&k==0)){p.length=k+1;return render();}
+      if(!done&&nb(end,i)&&(v==l&&i!=p[0]||!v&&!ownerPath(i))){p.push(i);return render();}
+    }
+    if(v&&!drag){S.active=v;S.paths[v]=[i];return render();}
+  }
+}
+function confirmTurn(){
+  if(S.placed.length!=S.need)return;
+  S.lastPlacer=S.turn;S.turn=1-S.turn;S.need=2;S.placed=[];S.cur=nextLetter();
+  S.msg=canPlaceTurn()?'':'더 놓을 수 있는 말이 없어요. 불가능 선언만 할 수 있어요.';S.bad=false;
+  render();
+}
+function declare(){
+  S.placed.forEach(i=>S.bd[i]='');S.placed=[];
+  S.declarer=S.turn;S.prover=1-S.turn;S.turn=S.prover;
+  S.phase=unpaired().length?'pair':'draw';S.cur=unpaired()[0]||null;S.paths={};S.active=null;
+  S.msg=`${j(NAME[S.declarer],'이')} 불가능 선언! ${NAME[S.prover]} 증명 시작.`;S.bad=false;
+  S.deadline=Date.now()+300000;clearInterval(tick);tick=setInterval(clock,250);
+  render();
+}
+function clock(){
+  const left=Math.max(0,S.deadline-Date.now());
+  const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+  $('clock').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  if(!left)endProof(false,'시간이 끝났어요.');
+}
+function check(){
+  const letters=[...new Set(S.bd.filter(v=>v))];
+  for(const l of letters){
+    if(cnt(l)!=2)return l+'의 짝이 없어요.';
+    const p=S.paths[l];
+    if(!p||S.bd[p[p.length-1]]!=l||p.length<2)return l+' 길이 아직 안 이어졌어요.';
+    if(p.length<6)return `${l} 길이 ${p.length}칸이에요. 6칸 이상이어야 해요.`;
+  }
+  return '';
+}
+function submit(){
+  const e=check();
+  if(e)return say(e+' 고쳐서 다시 제출하세요.',1);
+  endProof(true,'모든 길을 이었어요!');
+}
+function endProof(ok,why){
+  clearInterval(tick);$('clock').textContent='';
+  const w=ok?S.prover:S.declarer;S.score[w]++;
+  S.phase='roundEnd';S.active=null;
+  S.msg=`${why} ${NAME[w]} +1점.`;S.bad=false;
+  S.chooser=1-w;
+  if(S.score[w]>=3||S.round>=5){
+    const win=S.score[0]>S.score[1]?0:S.score[1]>S.score[0]?1:-1;
+    S.over={win};
+    try{parent!==self&&parent.postMessage({type:'result',game:'colorlink',w:win},'*');}catch(e){}
+  }
+  render();
+}
+function say(t,bad){S.msg=t;S.bad=!!bad;render();}
+
+function render(){
+  SV('sv-colorlink',S.over?null:S);
+  const n=S.n,G=60,W=n*G;
+  svg.setAttribute('viewBox',`0 0 ${W} ${W}`);
+  let h=`<rect width="${W}" height="${W}" fill="#1d2230"/>`;
+  for(let i=0;i<n*n;i++){const r=i/n|0,c=i%n;h+=`<rect x="${c*G+1.5}" y="${r*G+1.5}" width="${G-3}" height="${G-3}" rx="6" fill="${(r+c)%2?'#2a3042':'#2e3549'}"/>`;}
+  for(const l in S.paths){const p=S.paths[l];if(p.length<2)continue;
+    const pts=p.map(i=>`${(i%n)*G+30},${(i/n|0)*G+30}`).join(' ');
+    h+=`<polyline points="${pts}" fill="none" stroke="${l=='X'?'#6b7387':COL[l]}" stroke-width="${S.active==l?22:18}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`;}
+  S.bd.forEach((v,i)=>{if(!v)return;const x=(i%n)*G,y=(i/n|0)*G;
+    const mine=S.placed.includes(i)||S.proofPieces.includes(i);
+    h+=`<rect x="${x+7}" y="${y+7}" width="${G-14}" height="${G-14}" rx="10" fill="${COL[v]}" stroke="${mine?'#f5b83d':v=='X'?'#6b7387':'#fff'}" stroke-width="${mine?5:2.5}"/>`;
+    h+=`<text x="${x+30}" y="${y+40}" text-anchor="middle" font-size="28" font-family="Black Han Sans" fill="${LIGHT.has(v)?'#151821':'#fff'}">${v}</text>`;});
+  svg.innerHTML=h;
+
+  const ph=S.phase;
+  $('choose').style.display=ph=='choose'?'block':'none';
+  if(ph=='choose'){
+    $('chT').textContent=`${S.round}라운드: ${j(NAME[S.chooser],'이')} 순서를 골라요`;
+    $('chP').textContent=S.coin?'동전을 던져 고를 사람을 정했어요.':'지난 라운드에 진 사람이 골라요.';
+  }
+  $('who').textContent=ph=='choose'?`${S.round}라운드`:ph=='roundEnd'?`${S.round}라운드 끝`:(ph=='place'?`${NAME[S.turn]} 차례`:`${NAME[S.prover]} 증명 중`)+` · ${S.round}R`;
+  $('who').style.color=ph=='place'||ph=='pair'||ph=='draw'?PCOL[S.turn]:'';
+  $('sc').innerHTML=[0,1].map(p=>`<span style="background:${PCOL[p]}"></span>`).join('');
+  [...$('sc').children].forEach((e,p)=>e.textContent=`${NAME[p]} ${S.score[p]}`);
+  const hint={place:S.placed.length<S.need?`말 ${S.need-S.placed.length}개 더: 글자를 고르고 빈 칸을 누르세요.`:'확정을 누르면 상대 차례예요. 놓은 말을 다시 누르면 빠져요.',
+    pair:'짝 없는 글자의 짝을 빈 칸에 놓으세요.',draw:'말을 누르고 옆 칸으로 끌어 길을 그으세요. 길 위를 다시 누르면 거기까지 지워져요.',roundEnd:'',choose:''}[ph]||'';
+  $('msg').textContent=S.msg||hint;$('msg').className=S.bad?'bad':'';
+
+  const showPal=ph=='place'||ph=='pair';
+  $('pal').style.display=showPal?'grid':'none';
+  if(showPal){
+    const used=new Set(S.placed.map(i=>S.bd[i])),un=new Set(unpaired());
+    $('pal').innerHTML=LET.split('').map(l=>{const c=cnt(l),dis=ph=='pair'?!un.has(l):c>=2||used.has(l);
+      return `<button data-l="${l}" class="${S.cur==l?'on':''}" style="background:${COL[l]};color:${LIGHT.has(l)?'#151821':'#fff'}" ${dis?'disabled':''} aria-label="${l} 말, ${c}개 놓임">${l}<small>${c}/2</small></button>`;}).join('');
+  }
+  let a='';
+  if(ph=='place'){
+    a+=`<button class="go" id="okB" ${S.placed.length==S.need?'':'disabled'}>확정</button>`;
+    if(S.lastPlacer!=null)a+=`<button class="warn" id="decB" ${S.placed.length?'disabled':''}>불가능 선언</button>`;
+  }
+  if(ph=='pair'||ph=='draw'){
+    a+=`<button class="go" id="subB" ${ph=='draw'?'':'disabled'}>증명 제출</button><button id="clrB">짝·길 다시</button><button id="gvB">포기</button>`;
+  }
+  if(ph=='roundEnd'&&!S.over)a+=`<button class="go" id="nxB">다음 라운드</button>`;
+  $('act').innerHTML=a;
+  if(S.over){
+    const w=S.over.win;
+    $('ovT').textContent=w<0?'무승부':NAME[w]+' 승리!';
+    $('ovP').textContent=`${NAME[0]} ${S.score[0]} : ${S.score[1]} ${NAME[1]}`;
+    $('over').style.display='grid';
+  }else $('over').style.display='none';
+}
+
+let dragging=false,lastCell=-1;
+function cellAt(e){
+  const r=svg.getBoundingClientRect(),n=S.n;
+  const c=Math.floor((e.clientX-r.left)/r.width*n),rr=Math.floor((e.clientY-r.top)/r.height*n);
+  return c>=0&&c<n&&rr>=0&&rr<n?rr*n+c:-1;
+}
+svg.addEventListener('pointerdown',e=>{const i=cellAt(e);if(i<0)return;dragging=true;lastCell=i;down(i,false);});
+svg.addEventListener('pointermove',e=>{if(!dragging||S.phase!='draw')return;const i=cellAt(e);if(i<0||i==lastCell)return;lastCell=i;down(i,true);});
+addEventListener('pointerup',()=>{dragging=false;});
+addEventListener('pointercancel',()=>{dragging=false;});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){S.cur=b.dataset.l;S.msg='';render();}});
+$('act').addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id=='okB')confirmTurn();
+  if(id=='decB')declare();
+  if(id=='subB')submit();
+  if(id=='gvB')endProof(false,'증명을 포기했어요.');
+  if(id=='clrB'){S.proofPieces.forEach(i=>S.bd[i]='');S.proofPieces=[];S.paths={};S.active=null;S.phase=unpaired().length?'pair':'draw';S.cur=unpaired()[0]||null;S.msg='';render();}
+  if(id=='nxB'){S.round++;startRound();}
+});
+$('chF').onclick=()=>choose(true);
+$('chS').onclick=()=>choose(false);
+let arm,t;$('newg').onclick=()=>{
+  if(arm||S.round==1&&S.phase=='choose'||S.over){clearTimeout(t);arm=0;$('newg').textContent='새 게임';clearInterval(tick);$('clock').textContent='';return newGame();}
+  arm=1;$('newg').textContent='한 번 더';t=setTimeout(()=>{arm=0;$('newg').textContent='새 게임';},2500);
+};
+$('size').onchange=()=>{if(S.round==1&&S.phase=='choose')newGame();else say('판 크기는 새 게임부터 바뀌어요.');};
+$('ovB').onclick=()=>{clearInterval(tick);newGame();};
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];render();}});
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+{const d=LD('sv-colorlink');if(d&&!d.over&&d.bd){S=d;$('size').value=S.n;if(S.phase=='pair'||S.phase=='draw')tick=setInterval(clock,250);render();}else newGame();}
+}
+</script>
+</body>
+</html>

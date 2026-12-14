@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벽바둑 Ⅱ</title>
+<meta name="claude:search" content="두 사람이 한 화면에서 번갈아 두는 7×7 벽바둑 Ⅱ 보드게임. 말을 누르면 갈 수 있는 칸이 점으로 표시되고, 이동한 뒤 벽을 세울 수 있는 면이 깜빡이는 선으로 표시된다. 사각 말은 직선 1~2칸, 원형 말은 ㄱ자로 움직이며 벽으로 더 넓은 영역을 차지하면 이긴다. 데블스 플랜 스타일의 영역 게임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#ffffff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:18px 20px 16px;border-bottom:4px solid var(--red)}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 40px/1.05 "Black Han Sans",sans-serif;margin:0;letter-spacing:.5px}
+h1 b{color:var(--red);font-weight:400}h1 i{color:var(--blue);font-style:normal}
+header p{margin:0;color:#a3aabb;font-size:15px}
+main{max-width:1240px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+#wrap{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cell{cursor:pointer}
+.cand{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.hit{cursor:pointer;pointer-events:stroke}
+.hit:hover+.cand,.hit:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.cand{animation:none}}
+aside{display:grid;gap:14px}
+section{display:grid;gap:10px;max-width:min(100%,calc(100vh - 40px));width:100%;margin:auto}
+.bar{padding:10px 14px}
+#turn{flex-wrap:wrap}
+.mini{margin-left:auto;font-size:16px;font-weight:700;color:var(--sub)}
+.mini b:first-child{color:var(--red)}.mini b:last-child{color:var(--blue)}
+#msg{min-height:0;margin-top:4px}
+.btns.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:10px 8px 30px;gap:12px}
+ .sbox{display:none}#turn{font-size:20px}#turn span{width:24px;height:24px}#msg{font-size:15px}button{font-size:14px;padding:4px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+#turn{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px}
+#turn span{width:30px;height:30px;border-radius:50%;flex:none}
+#msg{margin:4px 0 0;color:var(--sub)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score div{border-radius:10px;padding:10px 12px;color:#fff}
+.score div:first-child{background:var(--red)}.score div:last-child{background:var(--blue)}
+.score small{display:block;font-size:13px;opacity:.9}
+.score strong{font-size:30px;line-height:1.1}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 10px}
+button:hover{border-color:var(--sub)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{grid-column:1/-1;background:#151821;color:#fff;border-color:#151821}
+:root[data-theme=dark] button.main{background:#eef0f6;color:#151821}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.main{background:#eef0f6;color:#151821}}
+h2{font-size:17px;margin:0 0 8px}
+ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.legend span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+#over{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
+#over div{pointer-events:auto;background:rgba(13,15,21,.92);color:#fff;border-radius:16px;padding:22px 28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#over b{display:block;font:400 38px/1.1 "Black Han Sans",sans-serif;margin-bottom:6px}
+#over p{margin:0 0 14px;color:#cfd4e0}
+.emb header{display:none}
+</style><script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1><b>벽</b>바둑 <i>2</i></h1><p>둘이 번갈아 두는 7×7 영역 게임: 말을 옮기고, 벽을 세우고, 더 넓은 땅을 차지하세요</p></div></header>
+<main>
+<section>
+  <div class="box bar">
+    <div id="turn"><span></span><em style="font-style:normal"></em><div class="mini"><b id="mR">0</b> : <b id="mB">0</b></div></div>
+    <p id="msg"></p>
+  </div>
+  <div id="wrap">
+    <svg id="b" viewBox="-36 -36 772 772" aria-label="벽바둑 판"></svg>
+    <div id="over"><div><b id="ovT"></b><p id="ovP"></p><button class="main" id="ovB">다시 하기</button></div></div>
+  </div>
+  <div class="btns row">
+    <button id="undo">↶ 무르기</button>
+    <button id="cancel">선택 취소</button>
+    <button id="newA">새 게임</button>
+    <button id="newF">빠른 시작</button>
+  </div>
+</section>
+<aside>
+  <div class="box sbox">
+    <div class="score">
+      <div><small>빨강 확정 영역</small><strong id="sR">0</strong>칸</div>
+      <div><small>파랑 확정 영역</small><strong id="sB">0</strong>칸</div>
+    </div>
+    <p class="note">자기 말만 들어 있는 닫힌 구역이 확정 영역이에요. 판에 옅은 색으로 칠해져요.</p>
+  </div>
+  <div class="box">
+    <h2>규칙</h2>
+    <div class="legend">
+      <span><svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="#888"/></svg>사각 말</span>
+      <span><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#888"/></svg>원형 말</span>
+    </div>
+    <ul>
+      <li>각자 사각 말 2개와 원형 말 2개로 해요. <b>원형 말은 정해진 자리</b>에서 시작하고, 사각 말 2개씩은 빨강·파랑·파랑·빨강 순서로 빈 칸에 직접 놓아요. 빨강이 먼저 둬요.</li>
+      <li><b>사각 말</b>: 상하좌우 직선으로 1칸 또는 2칸 가요.</li>
+      <li><b>원형 말</b>: 상하좌우로 1칸 가요. 원하면 왼쪽·오른쪽으로 꺾어 1칸 더 갈 수 있어요(대각선 자리까지 8칸). 곧게 2칸은 안 돼요.</li>
+      <li>벽이나 다른 말은 넘어갈 수 없어요.</li>
+      <li>옮긴 뒤 그 칸의 네 면 중 한 곳에 <b>벽</b>을 세워요. 판 바깥이나 이미 벽이 있는 면은 안 돼요.</li>
+      <li>말은 꼭 움직여야 해요(제자리 안 됨). 움직일 수 있는 말이 하나도 없으면 차례를 건너뛰어요.</li>
+      <li>빨강과 파랑 말이 벽으로 완전히 갈라지면 끝나요. 자기 말만 있는 구역의 칸 수를 더해 많은 쪽이 이기고, 같으면 가장 큰 구역 하나가 큰 쪽이 이겨요.</li>
+    </ul>
+    <p class="note">방송 2라운드(1:1) 룰이에요. 원형 말의 정확한 시작 칸은 공개된 자료가 없어 모서리 한 칸 안쪽에 두었어요. 3인전 전용인 벽 부수기와 90초 제한은 넣지 않았어요. '빠른 시작'은 사각 말까지 미리 놓고 바로 시작해요.</p>
+  </div>
+</aside>
+</main>
+<script>
+{
+const N=7,C=100,D=[[-1,0],[1,0],[0,-1],[0,1]];
+const COL=['#ef4444','#3b82f6'];let NAME=['빨강','파랑'],TINT=['rgba(239,68,68,.28)','rgba(59,130,246,.28)'];
+const PO=[0,1,1,0];
+const CIRC=[[0,'C',1,5],[0,'C',5,1],[1,'C',5,5],[1,'C',1,1]];
+const QUICK=[[0,'S',3,1],[0,'S',3,5],[1,'S',1,3],[1,'S',5,3]];
+const svg=document.getElementById('b');
+let S,hist=[];
+
+function init(free){
+  S={pieces:[],hw:Array.from({length:N-1},()=>Array(N).fill(-1)),vw:Array.from({length:N},()=>Array(N-1).fill(-1)),
+     turn:0,phase:free?'place':'select',sel:null,last:null,over:null,msg:''};
+  S.pieces=(free?CIRC:CIRC.concat(QUICK)).map(([p,t,r,c],i)=>({id:i,p,t,r,c}));
+  hist=[];render();
+}
+function blocked(r,c,dr,dc){
+  const nr=r+dr,nc=c+dc;
+  if(nr<0||nr>=N||nc<0||nc>=N)return true;
+  if(dr==1)return S.hw[r][c]>=0;
+  if(dr==-1)return S.hw[r-1][c]>=0;
+  if(dc==1)return S.vw[r][c]>=0;
+  return S.vw[r][c-1]>=0;
+}
+function setWall(r,c,dr,dc,o){
+  if(dr==1)S.hw[r][c]=o;else if(dr==-1)S.hw[r-1][c]=o;else if(dc==1)S.vw[r][c]=o;else S.vw[r][c-1]=o;
+}
+const occ=(r,c)=>S.pieces.find(p=>p.r==r&&p.c==c);
+function dests(p){
+  const out=new Set(),ok=(r,c,dr,dc)=>!blocked(r,c,dr,dc)&&!occ(r+dr,c+dc);
+  for(const[dr,dc]of D){
+    if(!ok(p.r,p.c,dr,dc))continue;
+    const r1=p.r+dr,c1=p.c+dc;
+    if(p.t=='S'){out.add(r1*N+c1);if(ok(r1,c1,dr,dc))out.add((r1+dr)*N+c1+dc);}
+    else{out.add(r1*N+c1);for(const[er,ec]of(dr?[[0,-1],[0,1]]:[[-1,0],[1,0]]))if(ok(r1,c1,er,ec))out.add((r1+er)*N+c1+ec);}
+  }
+  return out;
+}
+const edges=(r,c)=>D.filter(([dr,dc])=>!blocked(r,c,dr,dc));
+const canMove=pl=>S.pieces.some(p=>p.p==pl&&dests(p).size);
+function regions(){
+  const id=Array(N*N).fill(-1),R=[];
+  for(let s=0;s<N*N;s++){
+    if(id[s]>=0)continue;
+    const g={cells:[],cnt:[0,0]},q=[s];id[s]=R.length;
+    while(q.length){
+      const k=q.pop(),r=k/N|0,c=k%N;g.cells.push(k);
+      const p=occ(r,c);if(p)g.cnt[p.p]++;
+      for(const[dr,dc]of D){if(blocked(r,c,dr,dc))continue;const n=(r+dr)*N+c+dc;if(id[n]<0){id[n]=R.length;q.push(n);}}
+    }
+    R.push(g);
+  }
+  return R;
+}
+function score(R){
+  const s=[0,0],m=[0,0];
+  for(const g of R)for(const pl of[0,1])if(g.cnt[pl]&&!g.cnt[1-pl]){s[pl]+=g.cells.length;m[pl]=Math.max(m[pl],g.cells.length);}
+  return{s,m};
+}
+function endTurn(){
+  S.sel=null;S.last=null;
+  const R=regions();
+  if(R.every(g=>!(g.cnt[0]&&g.cnt[1])))return finish(R);
+  let nx=1-S.turn;
+  if(!canMove(nx)){
+    if(canMove(S.turn)){S.msg=NAME[nx]+' 차례는 움직일 말이 없어 건너뛰어요.';nx=S.turn;}
+    else return finish(R);
+  }else S.msg='';
+  S.turn=nx;S.phase='select';
+}
+function finish(R){
+  const{s,m}=score(R);
+  let w=s[0]>s[1]?0:s[1]>s[0]?1:m[0]>m[1]?0:m[1]>m[0]?1:-1;
+  S.over={w,s,m,tie:s[0]==s[1]};S.phase='over';
+  try{parent!==self&&parent.postMessage({type:'result',game:'wallgo',w},'*');}catch(e){}
+}
+function push(){hist.push(JSON.stringify(S));}
+
+function clickCell(r,c){
+  if(S.phase=='place'){
+    if(occ(r,c))return;
+    push();
+    S.pieces.push({id:S.pieces.length,p:S.turn,t:'S',r,c});
+    if(S.pieces.length==8){S.turn=0;S.phase='select';}else S.turn=PO[S.pieces.length-4];
+    return render();
+  }
+  if(S.phase!='select')return;
+  const p=occ(r,c);
+  if(p&&p.p==S.turn){S.sel=S.sel==p.id?null:p.id;return render();}
+  if(S.sel!=null){
+    const q=S.pieces[S.sel];
+    if(dests(q).has(r*N+c)){
+      push();q.r=r;q.c=c;S.last=[r,c];
+      if(edges(r,c).length)S.phase='wall';
+      else{endTurn();S.msg='세울 면이 없어 벽 없이 차례가 넘어가요. '+S.msg;}
+      return render();
+    }
+  }
+  S.sel=null;render();
+}
+function clickWall(i){
+  const[r,c]=S.last,[dr,dc]=D[i];
+  setWall(r,c,dr,dc,S.turn);endTurn();render();
+}
+function edgeXY(r,c,[dr,dc]){
+  const x=c*C,y=r*C;
+  if(dr==-1)return[x,y,x+C,y];if(dr==1)return[x,y+C,x+C,y+C];
+  if(dc==-1)return[x,y,x,y+C];return[x+C,y,x+C,y+C];
+}
+
+function render(){
+  SV('sv-wallgo',S.over?null:{S,hist});
+  const R=regions(),{s}=score(R),own=Array(N*N).fill(-1);
+  for(const g of R)for(const pl of[0,1])if(g.cnt[pl]&&!g.cnt[1-pl])g.cells.forEach(k=>own[k]=pl);
+  const sel=S.sel!=null&&S.phase=="select"?S.pieces[S.sel]:null,ds=sel&&S.phase=='select'?dests(sel):new Set();
+  let h=`<rect x="-33" y="-33" width="766" height="766" rx="22" fill="#11141c" stroke="${S.over?'#11141c':COL[S.turn]}" stroke-width="6"/>`;
+  for(let i=0;i<N;i++){
+    h+=`<text x="${i*C+50}" y="-12" fill="#6b7387" font-size="20" text-anchor="middle" font-family="Noto Sans KR">${'ABCDEFG'[i]}</text>`;
+    h+=`<text x="-18" y="${i*C+57}" fill="#6b7387" font-size="20" text-anchor="middle" font-family="Noto Sans KR">${i+1}</text>`;
+  }
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const k=r*N+c,base=(r+c)%2?'#232837':'#272d3d';
+    h+=`<rect class="cell" data-r="${r}" data-c="${c}" x="${c*C}" y="${r*C}" width="${C}" height="${C}" fill="${base}" stroke="#343b4f" stroke-width="2"/>`;
+    if(own[k]>=0)h+=`<rect x="${c*C}" y="${r*C}" width="${C}" height="${C}" fill="${TINT[own[k]]}" pointer-events="none"/>`;
+    if(ds.has(k))h+=`<rect x="${c*C+4}" y="${r*C+4}" width="${C-8}" height="${C-8}" rx="10" fill="${COL[S.turn]}" opacity=".16" pointer-events="none"/><circle cx="${c*C+50}" cy="${r*C+50}" r="14" fill="${COL[S.turn]}" pointer-events="none"/>`;
+    if(S.phase=='place'&&!occ(r,c))h+=`<circle cx="${c*C+50}" cy="${r*C+50}" r="5" fill="#4a5168" pointer-events="none"/>`;
+  }
+  if(S.last)h+=`<rect x="${S.last[1]*C+3}" y="${S.last[0]*C+3}" width="${C-6}" height="${C-6}" rx="8" fill="none" stroke="${COL[S.turn]}" stroke-width="4" pointer-events="none"/>`;
+  h+=`<rect x="0" y="0" width="${N*C}" height="${N*C}" fill="none" stroke="#5b6480" stroke-width="8" rx="3" pointer-events="none"/>`;
+  const wl=(x1,y1,x2,y2,o)=>{const v=x1==x2;return`<line x1="${x1+(v?0:6)}" y1="${y1+(v?6:0)}" x2="${x2-(v?0:6)}" y2="${y2-(v?6:0)}" stroke="${COL[o]}" stroke-width="13" stroke-linecap="round" pointer-events="none"/>`;};
+  for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)if(S.hw[r][c]>=0)h+=wl(c*C,(r+1)*C,c*C+C,(r+1)*C,S.hw[r][c]);
+  for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)if(S.vw[r][c]>=0)h+=wl((c+1)*C,r*C,(c+1)*C,r*C+C,S.vw[r][c]);
+  for(const p of S.pieces){
+    const x=p.c*C+50,y=p.r*C+50,f=COL[p.p],on=sel&&sel.id==p.id,mv=S.phase=='select'&&p.p==S.turn&&!S.over;
+    if(on)h+=`<circle cx="${x}" cy="${y}" r="44" fill="none" stroke="#f5b83d" stroke-width="5" pointer-events="none"/>`;
+    else if(mv)h+=`<circle cx="${x}" cy="${y}" r="42" fill="none" stroke="${f}" stroke-width="2" stroke-dasharray="6 6" opacity=".8" pointer-events="none"/>`;
+    h+=p.t=='S'?`<rect x="${x-29}" y="${y-29}" width="58" height="58" rx="9" fill="${f}" stroke="#fff" stroke-width="4" pointer-events="none"/>`
+               :`<circle cx="${x}" cy="${y}" r="31" fill="${f}" stroke="#fff" stroke-width="4" pointer-events="none"/>`;
+  }
+  if(S.phase=='wall'){
+    const[r,c]=S.last;
+    D.forEach((d,i)=>{if(blocked(r,c,...d))return;const[x1,y1,x2,y2]=edgeXY(r,c,d);
+      h+=`<line class="hit" data-w="${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="46"/>`;
+      h+=`<line class="cand" x1="${x1+8*(y1==y2)}" y1="${y1+8*(x1==x2)}" x2="${x2-8*(y1==y2)}" y2="${y2-8*(x1==x2)}" stroke="#f5b83d" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 0" pointer-events="none"/>`;});
+  }
+  svg.innerHTML=h;
+
+  const t=document.querySelector('#turn span'),tt=document.querySelector('#turn em'),msg=document.getElementById('msg');
+  t.style.background=COL[S.turn];tt.textContent=NAME[S.turn]+' 차례';
+  const hint={place:`원형 말은 정해진 자리에 있어요. 빈 칸을 눌러 사각 말을 놓으세요 (놓는 순서: 빨강, 파랑, 파랑, 빨강).`,
+    select:sel?'점이 찍힌 칸 중 갈 곳을 누르세요.':'움직일 말을 누르세요.',
+    wall:'노랗게 깜빡이는 면 중 벽을 세울 곳을 누르세요. 이동을 바꾸려면 무르기.',over:'게임이 끝났어요.'}[S.phase];
+  msg.textContent=(S.msg?S.msg+' ':'')+hint;
+  document.getElementById('sR').textContent=s[0];document.getElementById('mR').textContent=s[0];document.getElementById('mB').textContent=s[1];document.getElementById('sB').textContent=s[1];
+  const ov=document.getElementById('over');
+  if(S.over){
+    const o=S.over;
+    document.getElementById('ovT').textContent=o.w<0?'무승부':NAME[o.w]+' 승리!';
+    document.getElementById('ovT').style.color=o.w<0?'#fff':COL[o.w];
+    document.getElementById('ovP').textContent=`${NAME[0]} ${o.s[0]}칸 : ${NAME[1]} ${o.s[1]}칸`+(o.tie?` · 가장 큰 구역 ${o.m[0]} : ${o.m[1]}`:'');
+    ov.style.display='grid';
+  }else ov.style.display='none';
+}
+
+svg.addEventListener('click',e=>{
+  if(S.over)return;
+  const w=e.target.closest('[data-w]');if(w&&S.phase=='wall')return clickWall(+w.dataset.w);
+  const c=e.target.closest('[data-r]');if(c)clickCell(+c.dataset.r,+c.dataset.c);
+});
+document.getElementById('undo').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());S.msg='';render();}};
+document.getElementById('cancel').onclick=()=>{if(S.phase=='select'){S.sel=null;render();}};
+const twice=(id,free,label)=>{const b=document.getElementById(id);let t;b.onclick=()=>{
+  if(S.phase=='over'||!hist.length||b.dataset.arm){clearTimeout(t);delete b.dataset.arm;b.textContent=label;return init(free);}
+  b.dataset.arm=1;b.textContent='한 번 더';t=setTimeout(()=>{delete b.dataset.arm;b.textContent=label;},2500);};};
+twice('newA',true,'새 게임');twice('newF',false,'빠른 시작');
+document.getElementById('ovB').onclick=()=>init(true);
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];document.querySelector('.score div:first-child small').textContent=NAME[0]+' 확정 영역';document.querySelector('.score div:last-child small').textContent=NAME[1]+' 확정 영역';render();}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.phase=='select'){S.sel=null;render();}});
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+{const d=LD('sv-wallgo');if(d&&d.S&&!d.S.over){S=d.S;hist=d.hist||[];render();}else init(true);}
+}
+</script>
+</body>
+</html>
