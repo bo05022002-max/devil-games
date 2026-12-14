@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인디언 포커</title>
+<meta name="claude:search" content="폰 한 대로 둘이 하는 인디언 포커. 내 카드는 못 보고 상대 카드만 보면서 칩을 걸어요. 1~10 카드 20장, 칩 30개씩, 콜·레이즈·다이. 10을 들고 죽으면 벌칙 10칩. 더 지니어스 데스매치 스타일 심리전.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+header p{margin:0;color:#a3aabb;font-size:15px}
+.emb header{display:none}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:10px;width:100%;max-width:520px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#top b{font-size:20px;font-weight:900}
+#msg{margin:4px 0 0;color:var(--sub)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips div{border-radius:12px;padding:8px 10px;color:#fff}
+.chips b{font-size:24px;font-weight:900}
+.chips small{display:block;opacity:.9}
+.table{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px 0}
+.card{width:110px;aspect-ratio:2/3;border-radius:12px;background:#fffaf0;border:3px solid #333;display:grid;place-items:center;font:400 58px "Black Han Sans",sans-serif;color:#151821;position:relative}
+.card.back{background:repeating-linear-gradient(45deg,#2a2f3d 0 8px,#3b4252 8px 16px);color:#f5b83d}
+.card small{position:absolute;top:4px;left:8px;font:700 14px "Noto Sans KR",sans-serif}
+.pot{text-align:center;font-weight:900}
+.pot b{font-size:28px;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+.step{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0}
+.step button{flex:none;width:52px}
+.step b{font-size:22px;min-width:60px;text-align:center}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+.blu{background:var(--blue);border-color:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--sub);font-weight:400}
+#cover,#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px}
+#cover{background:#0d0f15}#over{background:rgba(13,15,21,.93)}
+#cover>div,#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
+#cover .bg{width:100px;height:100px;border-radius:50%;margin:0 auto 18px}
+#cover h2,#over h2{font:400 32px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
+#cover p,#over p{color:#a3aabb;margin:0 0 22px}
+#cover button,#over button{width:100%;min-height:60px;font-size:18px}
+h3{font-size:17px;margin:0 0 6px}ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}.card{width:92px;font-size:48px}}
+</style>
+<script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1>인디언 포커</h1><p>내 카드만 모르는 심리전</p></div></header>
+<main>
+<section>
+  <div class="box"><div id="top"><b id="who"></b></div><p id="msg"></p></div>
+  <div class="chips" id="chips"></div>
+  <div class="box" id="play"></div>
+  <div class="box" id="logb" style="display:none"></div>
+  <div class="row"><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>각자 칩 30개로 시작해요. 카드는 1~10이 두 장씩, 모두 20장이에요.</li>
+    <li>매 라운드 한 장씩 받아요. <b>내 카드는 못 보고 상대 카드만</b> 봐요. 시작할 때 1칩씩 걸어요.</li>
+    <li>차례가 오면 <b>체크·콜</b>(같은 만큼 맞추기), <b>레이즈</b>(더 걸기), <b>다이</b>(포기) 중 하나를 골라요.</li>
+    <li>콜을 하거나 둘 다 체크하면 카드를 열어요. 큰 수가 판돈을 다 가져가요. 같으면 판돈이 다음 라운드로 넘어가요.</li>
+    <li>다이하면 상대가 판돈을 가져가요. <b>10을 들고 다이하면</b> 벌칙으로 10칩을 더 내요.</li>
+    <li>칩을 모두 잃으면 패배. 20장을 다 쓰면 카드를 새로 섞어요.</li>
+  </ul>
+  <p class="note">폰을 넘길 때 받는 사람만 화면을 보세요. 화면에는 <b>상대 카드</b>가 나와요.</p>
+</aside>
+</main>
+<div id="cover"><div><div class="bg" id="cvS"></div><h2 id="cvT"></h2><p id="cvP"></p><button class="go" id="cvB"></button></div></div>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="go" id="ovB">새 게임</button></div></div>
+<script>
+{
+const PC=['#ef4444','#3b82f6'];
+let NAME=['빨강','파랑'];
+const $=id=>document.getElementById(id);
+const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는'],'을':['을','를']}[t][has?0:1]);};
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let S,raise=1;
+const shuffle=()=>{const d=[];for(let n=1;n<=10;n++)d.push(n,n);for(let i=d.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[d[i],d[k]]=[d[k],d[i]];}return d;};
+function newGame(){S={chips:[30,30],deck:shuffle(),round:0,first:0,carry:0,log:[],over:null};startRound();}
+function startRound(){
+  if(S.chips[0]<=0||S.chips[1]<=0)return gameOver();
+  if(S.deck.length<2){S.deck=shuffle();S.reshuf=1;}
+  S.round++;S.card=[S.deck.pop(),S.deck.pop()];S.bet=[1,1];S.chips[0]--;S.chips[1]--;
+  S.turn=S.first;S.acts=0;S.phase='bet';S.res=null;raise=1;save();
+  askPass(`${S.round}라운드${S.reshuf?' (카드를 새로 섞었어요)':''}`);S.reshuf=0;
+}
+function askPass(t){
+  const p=S.turn,o=1-p;render(true);
+  cover(p,t?`${t} · ${j(NAME[p],'이')} 먼저`:`${NAME[p]} 차례`,`${j(NAME[p],'이')} 폰을 들고, ${j(NAME[o],'은')} 화면을 보지 마세요.`,`${j(NAME[p],'이')} 볼게요`,()=>render());
+}
+const pot=()=>S.bet[0]+S.bet[1]+S.carry;
+function act(a){
+  const p=S.turn,o=1-p,need=S.bet[o]-S.bet[p];
+  if(a=='die'){
+    let pen=0;if(S.card[p]==10){pen=Math.min(10,S.chips[p]);S.chips[p]-=pen;}
+    S.chips[o]+=pot()+pen;S.log.push({r:S.round,c:[...S.card],t:`${NAME[p]} 다이${pen?` (10 벌칙 ${pen})`:''}`,w:o,pot:pot()+pen});
+    S.carry=0;return show(o,`${j(NAME[p],'이')} 다이했어요.${pen?` 10을 들고 죽어서 벌칙 ${pen}칩!`:''}`);
+  }
+  if(a=='call'){
+    const pay=Math.min(need,S.chips[p]);S.chips[p]-=pay;S.bet[p]+=pay;S.acts++;if(pay<need){S.chips[o]+=need-pay;S.bet[o]-=need-pay;}
+    if(need>0||S.acts>=2)return showdown(need>0?'콜!':'둘 다 체크');
+  }
+  if(a=='raise'){const pay=need+raise;S.chips[p]-=pay;S.bet[p]+=pay;S.acts++;}
+  S.turn=o;save();askPass();
+}
+function showdown(why){
+  const[a,b]=S.card,w=a>b?0:b>a?1:-1,P=pot();
+  if(w<0){S.carry=P;S.log.push({r:S.round,c:[a,b],t:why+' · 무승부',w:-1,pot:P});return show(-1,`${why} 같은 숫자! 판돈 ${P}칩은 다음 라운드로 넘어가요.`);}
+  S.chips[w]+=P;S.carry=0;S.log.push({r:S.round,c:[a,b],t:why,w,pot:P});show(w,`${why} ${j(NAME[w],'이')} 판돈 ${P}칩을 가져가요.`);
+}
+function show(w,txt){
+  S.phase='show';S.res={w,txt};S.first=w<0?1-S.first:1-w; // 진 사람이 다음 선
+  S.bet=[0,0];save();
+  cover(-1,'카드 공개','폰을 가운데 두고 함께 보세요.','결과 보기',()=>render());
+}
+function gameOver(){const w=S.chips[0]>0?0:1;S.over={w};S.phase='over';SV('sv-ip',null);render();
+  try{parent!==self&&parent.postMessage({type:'result',game:'indian',w},'*');}catch(e){}}
+function save(){SV('sv-ip',S.over?null:S);}
+function cover(p,t,d,b,fn){
+  $('cvS').style.background=p<0?'var(--gold)':PC[p];$('cvT').textContent=t;$('cvP').textContent=d;$('cvB').textContent=b;
+  $('cover').style.display='grid';$('cvB').onclick=()=>{$('cover').style.display='none';fn();};
+}
+const card=(n,lab)=>`<div><div class="card${n==null?' back':''}"><small>${lab}</small>${n==null?'?':n}</div></div>`;
+function render(hide){
+  $('who').innerHTML=S.over?'게임 끝':`${S.round}라운드`+(S.phase=='bet'?` · <span style="color:${PC[S.turn]}">${NAME[S.turn]}</span> 차례`:'');
+  $('chips').innerHTML=[0,1].map(p=>`<div style="background:${PC[p]}"><small>${NAME[p]}</small><b>${S.chips[p]}</b> 칩<small>건 칩 ${S.bet?S.bet[p]:0}</small></div>`).join('');
+  let h='';
+  if(S.phase=='bet'&&!hide){
+    const p=S.turn,o=1-p,need=S.bet[o]-S.bet[p],mx=Math.min(S.chips[p]-need,S.chips[o]);
+    raise=Math.max(1,Math.min(raise,mx));
+    h=`<div class="table">${card(null,NAME[p]+'(나)')}${card(S.card[o],NAME[o])}</div>
+      <div class="pot">판돈 <b>${pot()}</b>칩${S.carry?` <span class="note">(넘어온 ${S.carry})</span>`:''}</div>
+      <p class="note" style="text-align:center">${need>0?`${j(NAME[o],'이')} ${need}칩 더 걸었어요. 콜하려면 ${Math.min(need,S.chips[p])}칩.`:'아직 더 건 사람이 없어요.'}</p>
+      ${mx>=1?`<div class="step"><button data-a="m" aria-label="줄이기">−</button><b>+${raise}</b><button data-a="p" aria-label="늘리기">+</button></div>`:''}
+      <div class="row"><button data-a="die">다이</button><button data-a="call" class="blu">${need>0?'콜':'체크'}</button>${mx>=1?`<button data-a="raise" class="go">레이즈 +${raise}</button>`:''}</div>`;
+    $('msg').textContent=`보이는 건 ${j(NAME[o],'이')} 든 카드예요. 내 카드는 몰라요.`;
+  }else if(S.phase=='show'){
+    const r=S.res;
+    h=`<div class="table">${card(S.card[0],NAME[0])}${card(S.card[1],NAME[1])}</div><p style="text-align:center;font-weight:900">${r.txt}</p>
+      <div class="row"><button class="go" data-a="next">다음 라운드</button></div>`;
+    $('msg').textContent=r.w<0?'무승부':`${NAME[r.w]} 승리`;
+  }else{h='<p class="note" style="text-align:center">폰을 받은 사람만 보세요.</p>';$('msg').textContent='';}
+  $('play').innerHTML=h;
+  if(S.log.length){$('logb').style.display='';$('logb').innerHTML=`<table><tr><th>R</th><th>${NAME[0]}</th><th>${NAME[1]}</th><th>결과</th><th>칩</th></tr>`+
+    S.log.slice(-8).reverse().map(l=>`<tr><td>${l.r}</td><td>${l.c[0]}</td><td>${l.c[1]}</td><td>${l.t}${l.w<0?'':' → '+NAME[l.w]}</td><td>${l.pot}</td></tr>`).join('')+'</table>';}
+  else $('logb').style.display='none';
+  if(S.over){$('ovT').textContent=`${NAME[S.over.w]} 승리!`;$('ovT').style.color=PC[S.over.w];$('ovP').textContent=`${S.round}라운드 만에 상대 칩을 모두 가져왔어요.`;$('over').style.display='grid';}
+  else $('over').style.display='none';
+}
+$('play').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a=='m'){raise--;return render();}if(a=='p'){raise++;return render();}
+  if(a=='next')return startRound();act(a);});
+let arm,t;$('newg').onclick=()=>{
+  if(arm||S.over){clearTimeout(t);arm=0;$('newg').textContent='새 게임';$('cover').style.display='none';return newGame();}
+  arm=1;$('newg').textContent='한 번 더 누르면 새 게임';t=setTimeout(()=>{arm=0;$('newg').textContent='새 게임';},2500);
+};
+$('ovB').onclick=()=>{$('over').style.display='none';newGame();};
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];
+  if($('cover').style.display=='grid'&&S.phase=='bet')askPass(S.acts?'':`${S.round}라운드`);else render();}});
+{const d=LD('sv-ip');if(d&&!d.over&&d.card){S=d;if(S.phase=='bet')askPass();else render();}else newGame();}
+}
+</script>
+</body>
+</html>

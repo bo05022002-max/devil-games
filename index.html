@@ -110,6 +110,14 @@ iframe{flex:1;width:100%;border:0;background:#eceef3}
       <svg viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" fill="#1d2230"/><rect x="8" y="30" width="30" height="30" rx="5" fill="#fafafa"/><circle cx="23" cy="45" r="9" fill="#e5484d"/><rect x="40" y="30" width="30" height="30" rx="5" fill="#9aa0a8"/><path d="M55 36 L64 53 H46 Z" fill="#f5c400"/><rect x="72" y="30" width="30" height="30" rx="5" fill="#1b1d22"/><rect x="79" y="37" width="16" height="16" fill="#3b6fe0"/><text x="55" y="88" font-family="Black Han Sans" font-size="20" fill="#f5b83d" text-anchor="middle">합!</text></svg>
       <div><h3>결합</h3><p>모두 같거나 모두 다른 세 장을 먼저 찾아 합! 없으면 결!</p><span>9장 · 순발력 버튼</span></div>
     </a>
+    <a class="card" href="#janggi12">
+      <svg viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" fill="#1d2230"/><rect x="22" y="8" width="66" height="94" rx="6" fill="#6b4f2a"/><g fill="#e8cf9b"><rect x="26" y="12" width="18" height="20" rx="3"/><rect x="46" y="12" width="18" height="20" rx="3"/><rect x="66" y="12" width="18" height="20" rx="3"/><rect x="26" y="34" width="18" height="20" rx="3"/><rect x="46" y="34" width="18" height="20" rx="3"/><rect x="66" y="34" width="18" height="20" rx="3"/><rect x="26" y="56" width="18" height="20" rx="3"/><rect x="46" y="56" width="18" height="20" rx="3"/><rect x="66" y="56" width="18" height="20" rx="3"/><rect x="26" y="78" width="18" height="20" rx="3"/><rect x="46" y="78" width="18" height="20" rx="3"/><rect x="66" y="78" width="18" height="20" rx="3"/></g><g font-family="Black Han Sans" font-size="13" text-anchor="middle"><text x="55" y="27" fill="#1d4ed8" transform="rotate(180 55 22)">왕</text><text x="55" y="49" fill="#1d4ed8" transform="rotate(180 55 44)">자</text><text x="55" y="71" fill="#c81e1e">자</text><text x="55" y="93" fill="#c81e1e">왕</text></g></svg>
+      <div><h3>십이장기</h3><p>3×4 판 위의 작은 장기. 잡은 말은 내 편으로 다시 놓아요.</p><span>왕·장·상·자 · 왕 잡기</span></div>
+    </a>
+    <a class="card" href="#indian">
+      <svg viewBox="0 0 110 110" aria-hidden="true"><rect width="110" height="110" fill="#1d2230"/><rect x="14" y="20" width="38" height="58" rx="6" fill="#fffaf0" stroke="#333" stroke-width="2"/><text x="33" y="60" font-family="Black Han Sans" font-size="28" fill="#151821" text-anchor="middle">7</text><rect x="58" y="26" width="38" height="58" rx="6" fill="#3b4252" stroke="#333" stroke-width="2"/><text x="77" y="66" font-family="Black Han Sans" font-size="28" fill="#f5b83d" text-anchor="middle">?</text><circle cx="40" cy="92" r="8" fill="#f5b83d"/><circle cx="56" cy="92" r="8" fill="#ef4444"/><circle cx="72" cy="92" r="8" fill="#3b82f6"/></svg>
+      <div><h3>인디언 포커</h3><p>내 카드만 모른 채 상대 카드를 보고 칩을 걸어요.</p><span>1~10 카드 · 칩 30개</span></div>
+    </a>
   </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -125,12 +133,14 @@ const G={wallgo:{t:'벽바둑 2',f:'wallgo.html',c:['빨강','파랑'],fc:['#ef4
          colorlink:{t:'컬러 링크',f:'colorlink.html'},
          gradation:{t:'그라데이션',f:'gradation.html',c:['빨강','파랑'],fc:['#ef4444','#3b82f6']},
          blackwhite:{t:'흑과 백',f:'blackwhite.html',c:['빨강','파랑'],fc:['#ef4444','#3b82f6']},
-         gyeolhap:{t:'결합',f:'gyeolhap.html'}};
+         gyeolhap:{t:'결합',f:'gyeolhap.html'},
+         janggi12:{t:'십이장기',f:'janggi12.html',c:['빨강','파랑'],fc:['#ef4444','#3b82f6']},
+         indian:{t:'인디언 포커',f:'indian.html'}};
 const $=id=>document.getElementById(id),fr=$('fr');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let names=load('dg-names',['아빠','아들']);
-const blank=()=>({wallgo:[0,0,0],omok:[0,0,0],colorlink:[0,0,0],gradation:[0,0,0],blackwhite:[0,0,0],gyeolhap:[0,0,0]});
+const blank=()=>({wallgo:[0,0,0],omok:[0,0,0],colorlink:[0,0,0],gradation:[0,0,0],blackwhite:[0,0,0],gyeolhap:[0,0,0],janggi12:[0,0,0],indian:[0,0,0]});
 let rec=Object.assign(blank(),load('dg-rec',{}));
 let cur='',order=[0,1];
 const nm=i=>names[i]||('플레이어 '+(i+1));

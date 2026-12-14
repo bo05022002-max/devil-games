@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>십이장기</title>
+<meta name="claude:search" content="폰 한 대로 둘이 하는 십이장기. 3×4 판에서 왕·장·상·자 4개로 겨루는 미니 장기. 잡은 말은 내 말로 다시 놓을 수 있고, 왕을 잡거나 내 왕이 상대 진영에서 한 턴 버티면 승리. 더 지니어스 데스매치 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+header p{margin:0;color:#a3aabb;font-size:15px}
+.emb header{display:none}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:8px;width:100%;max-width:480px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#top{display:flex;align-items:center;gap:8px}
+#top b{font-size:20px;font-weight:900}
+#msg{margin:2px 0 0;color:var(--sub);min-height:1.55em}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#6b4f2a;padding:6px;border-radius:14px;width:min(100%,44vh);margin:auto}
+.cell{aspect-ratio:1;border-radius:8px;background:#e8cf9b;border:0;padding:6%;display:grid;place-items:center;position:relative;min-height:0}
+.cell.z0{background:#f0c2b8}.cell.z1{background:#bcd0f0}
+.cell.dest::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(245,184,61,.9)}
+.cell.dest.cap::after{width:88%;height:88%;background:none;border:5px solid rgba(245,184,61,.95)}
+.cell.sel{outline:4px solid var(--gold);outline-offset:-4px}
+.cell.lastm{box-shadow:inset 0 0 0 3px rgba(0,0,0,.28)}
+.pc{width:100%;height:100%;border-radius:12%;display:grid;place-items:center;position:relative;font:400 clamp(26px,9vw,46px)/1 "Black Han Sans",sans-serif;border:3px solid;background:#fffaf0}
+.pc.p0{color:#c81e1e;border-color:#c81e1e}.pc.p1{color:#1d4ed8;border-color:#1d4ed8;transform:rotate(180deg)}
+.pc i{position:absolute;width:12%;height:12%;border-radius:50%;background:currentColor}
+.hand{display:flex;gap:6px;align-items:center;min-height:58px;flex-wrap:wrap}
+.hand .lb{font-weight:900;font-size:14px;margin-right:4px}
+.hand button{width:54px;height:54px;padding:3px;border-radius:10px;border:1px solid var(--line);background:transparent;min-height:0}
+.hand button .pc{font-size:26px;border-width:2px}
+.hand button.sel{outline:4px solid var(--gold)}
+#h1{transform:rotate(180deg)}
+.row{display:flex;gap:8px}.row button{flex:1}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.9)}
+#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
+#over h2{font:400 34px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
+#over p{color:#cfd4e0;margin:0 0 18px}
+#over button{width:100%;min-height:56px;font-size:17px}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+h3{font-size:17px;margin:0 0 6px}ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}}
+</style>
+<script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1>십이장기</h1><p>3×4 판, 말 4개로 겨루는 작은 장기</p></div></header>
+<main>
+<section>
+  <div class="box hand" id="h1"></div>
+  <div class="box"><div id="top"><b id="who"></b></div><p id="msg"></p></div>
+  <div id="board"></div>
+  <div class="box hand" id="h0"></div>
+  <div class="row"><button id="undo">무르기</button><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>말에 찍힌 <b>점 방향</b>으로 한 칸씩 움직여요. <b>왕</b>은 8방향, <b>장</b>은 앞뒤옆, <b>상</b>은 대각선, <b>자</b>는 앞으로만 가요.</li>
+    <li><b>자</b>가 상대 진영(맨 끝 줄)에 들어가면 <b>후</b>로 바뀌어요. 후는 뒤쪽 대각선만 빼고 6방향으로 가요.</li>
+    <li>상대 말을 잡으면 내 손에 들어와요. 내 차례에 움직이는 대신 손에 든 말을 빈칸에 놓을 수 있어요. 단, <b>상대 진영에는 못 놓아요</b>. 후를 잡으면 자로 돌아와요.</li>
+    <li>상대 <b>왕을 잡으면</b> 승리!</li>
+    <li>내 왕이 상대 진영에 들어가서 <b>상대 차례를 버티고 살아남으면</b> 그때도 승리예요.</li>
+  </ul>
+  <p class="note">판을 가운데 두고 마주 앉아서 하세요. 위쪽 파랑 말은 거꾸로 보여요.</p>
+</aside>
+</main>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="go" id="ovB">새 게임</button></div></div>
+<script>
+{
+const PC=['#ef4444','#3b82f6'];
+let NAME=['빨강','파랑'];
+const $=id=>document.getElementById(id);
+const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는']}[t][has?0:1]);};
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const R=4,C=3,CH={K:'왕',R:'장',B:'상',P:'자',Q:'후'};
+// 방향은 말 주인 기준 [앞(+)/뒤(-), 오른쪽(+)/왼쪽(-)]
+const MV={K:[[1,-1],[1,0],[1,1],[0,-1],[0,1],[-1,-1],[-1,0],[-1,1]],R:[[1,0],[-1,0],[0,-1],[0,1]],B:[[1,-1],[1,1],[-1,-1],[-1,1]],P:[[1,0]],Q:[[1,-1],[1,0],[1,1],[0,-1],[0,1],[-1,0]]};
+const fw=p=>p==0?-1:1, zone=p=>p==0?0:3; // zone(p)=p가 들어가야 하는 상대 진영 줄
+let S,hist=[],sel=null;
+function newGame(){
+  const b=Array.from({length:R},()=>Array(C).fill(null));
+  b[3][0]={p:0,k:'B'};b[3][1]={p:0,k:'K'};b[3][2]={p:0,k:'R'};b[2][1]={p:0,k:'P'};
+  b[0][2]={p:1,k:'B'};b[0][1]={p:1,k:'K'};b[0][0]={p:1,k:'R'};b[1][1]={p:1,k:'P'};
+  S={b,hand:[[],[]],turn:0,over:null,last:null,n:0};hist=[];sel=null;save();render();
+}
+function dests(r,c){
+  const pc=S.b[r][c],out=[];
+  for(const[f,s]of MV[pc.k]){const dr=f*fw(pc.p),dc=pc.p==0?s:-s,r2=r+dr,c2=c+dc;
+    if(r2<0||r2>=R||c2<0||c2>=C)continue;const t=S.b[r2][c2];if(t&&t.p==pc.p)continue;out.push([r2,c2]);}
+  return out;
+}
+function drops(p){const o=[];for(let r=0;r<R;r++)if(r!=zone(p))for(let c=0;c<C;c++)if(!S.b[r][c])o.push([r,c]);return o;}
+function push(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();}
+function finish(w,why){S.over={w,why};save();render();try{parent!==self&&parent.postMessage({type:'result',game:'janggi12',w},'*');}catch(e){}}
+function endTurn(){
+  S.turn=1-S.turn;S.n++;sel=null;
+  // 차례가 시작될 때 내 왕이 상대 진영에 살아 있으면 승리
+  const p=S.turn;for(let c=0;c<C;c++){const x=S.b[zone(p)][c];if(x&&x.p==p&&x.k=='K')return finish(p,`${j(NAME[p],'이')} 왕이 상대 진영에서 버텼어요!`);}
+  save();render();
+}
+function move(r,c,r2,c2){
+  push();const pc=S.b[r][c],t=S.b[r2][c2];
+  S.b[r2][c2]=pc;S.b[r][c]=null;S.last=[r2,c2,r,c];
+  if(t){S.hand[pc.p].push(t.k=='Q'?'P':t.k);if(t.k=='K')return finish(pc.p,`${j(NAME[pc.p],'이')} 왕을 잡았어요!`);}
+  if(pc.k=='P'&&r2==zone(pc.p))pc.k='Q';
+  endTurn();
+}
+function drop(i,r,c){push();const p=S.turn,k=S.hand[p].splice(i,1)[0];S.b[r][c]={p,k};S.last=[r,c];endTurn();}
+function save(){SV('sv-j12',S.over?null:{S,hist});}
+function pcHTML(x){const dots=MV[x.k].map(([f,s])=>`<i style="top:${44-f*36}%;left:${44+s*36}%"></i>`).join('');return `<div class="pc p${x.p}">${CH[x.k]}${dots}</div>`;}
+function render(){
+  const p=S.turn;let ds=[];
+  if(sel&&!S.over)ds=sel.h!=null?drops(p):dests(sel.r,sel.c);
+  const isD=(r,c)=>ds.some(d=>d[0]==r&&d[1]==c);
+  let h='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=S.b[r][c],d=isD(r,c);
+    const cls=['cell',r==0?'z1':r==3?'z0':'',d?'dest':'',d&&x?'cap':'',sel&&sel.r==r&&sel.c==c?'sel':'',S.last&&((S.last[0]==r&&S.last[1]==c)||(S.last[2]==r&&S.last[3]==c))?'lastm':''].join(' ');
+    h+=`<button class="${cls}" data-r="${r}" data-c="${c}" aria-label="${r+1}줄 ${c+1}칸 ${x?NAME[x.p]+' '+CH[x.k]:'빈칸'}">${x?pcHTML(x):''}</button>`;}
+  $('board').innerHTML=h;
+  for(const q of[0,1]){
+    $('h'+q).innerHTML=`<span class="lb" style="color:${PC[q]}">${NAME[q]} 손</span>`+(S.hand[q].length?S.hand[q].map((k,i)=>`<button data-h="${i}" data-q="${q}" class="${sel&&sel.h==i&&q==p?'sel':''}" aria-label="${CH[k]} 놓기">${pcHTML({p:q,k})}</button>`).join(''):'<span class="note">없음</span>');
+  }
+  $('who').innerHTML=S.over?'게임 끝':`<span style="color:${PC[p]}">${NAME[p]}</span> 차례`;
+  $('msg').textContent=S.over?S.over.why:sel?(sel.h!=null?'놓을 칸을 누르세요. (상대 진영은 안 돼요)':'갈 칸을 누르세요.'):'움직일 말이나 손에 든 말을 누르세요.';
+  $('undo').disabled=!hist.length;
+  if(S.over){$('ovT').textContent=`${NAME[S.over.w]} 승리!`;$('ovT').style.color=PC[S.over.w];$('ovP').textContent=S.over.why;$('over').style.display='grid';}
+  else $('over').style.display='none';
+}
+$('board').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');if(!b||S.over)return;const r=+b.dataset.r,c=+b.dataset.c,x=S.b[r][c],p=S.turn;
+  if(sel){
+    if(sel.h!=null){if(!x&&r!=zone(p))return drop(sel.h,r,c);}
+    else if(dests(sel.r,sel.c).some(d=>d[0]==r&&d[1]==c))return move(sel.r,sel.c,r,c);
+  }
+  sel=x&&x.p==p&&!(sel&&sel.r==r&&sel.c==c)?{r,c}:null;render();
+});
+for(const q of[0,1])$('h'+q).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.over)return;
+  if(+b.dataset.q!=S.turn)return;const i=+b.dataset.h;sel=sel&&sel.h==i?null:{h:i};render();});
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());sel=null;save();render();};
+let arm,t;$('newg').onclick=()=>{
+  if(arm||S.over){clearTimeout(t);arm=0;$('newg').textContent='새 게임';return newGame();}
+  arm=1;$('newg').textContent='한 번 더 누르면 새 게임';t=setTimeout(()=>{arm=0;$('newg').textContent='새 게임';},2500);
+};
+$('ovB').onclick=newGame;
+$('over').addEventListener('click',e=>{if(e.target.id=='over')$('over').style.display='none';});
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];render();}});
+{const d=LD('sv-j12');if(d&&d.S&&!d.S.over){S=d.S;hist=d.hist||[];render();}else newGame();}
+}
+</script>
+</body>
+</html>
