@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흑과 백</title>
+<meta name="claude:search" content="폰 한 대로 둘이 하는 흑과 백. 0부터 8까지 숫자 타일 9장을 한 장씩 몰래 내고, 상대는 타일 색(짝수 흑, 홀수 백)만 본다. 큰 수가 이기지만 숫자는 끝까지 공개되지 않아 승패만으로 상대 타일을 추리한다. 더 지니어스 스타일 숫자 심리전.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+header p{margin:0;color:#a3aabb;font-size:15px}
+.emb header{display:none}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:10px;width:100%;max-width:640px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top b{font-size:20px;font-weight:900}
+#sc{margin-left:auto;display:flex;gap:6px}
+#sc span{padding:2px 10px;border-radius:8px;color:#fff;font-weight:900;font-size:15px}
+#msg{margin:4px 0 0;color:var(--sub)}
+.lbl{font-weight:900;font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.lbl small{color:var(--sub);font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.t{aspect-ratio:2/3;border-radius:8px;display:grid;place-items:center;font:400 clamp(20px,6vw,34px) "Black Han Sans",sans-serif;border:2px solid #777;padding:0;min-height:0}
+.t.k{background:#141519;color:#fff}.t.w{background:#f6f6f2;color:#151821}
+.t.used{opacity:.2}
+.t.sel{outline:4px solid var(--gold);outline-offset:2px}
+button.t{cursor:pointer}
+.big{display:flex;align-items:center;gap:14px}
+.big .t{width:64px;flex:none;font-size:30px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+#res{text-align:center}
+#res h2{font:400 34px "Black Han Sans",sans-serif;margin:4px 0 8px}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+.cnt div{background:var(--bg);border-radius:10px;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--sub);font-weight:400}
+.dot{display:inline-block;width:16px;height:22px;border-radius:4px;border:1.5px solid #777;vertical-align:-5px}
+.dot.k{background:#141519}.dot.w{background:#f6f6f2}
+#cover,#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px}
+#cover{background:#0d0f15}
+#cover>div,#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
+#cover .bg{width:100px;height:100px;border-radius:50%;margin:0 auto 18px}
+#cover h2,#over h2{font:400 32px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
+#cover p{color:#a3aabb;margin:0 0 22px}
+#cover button{width:100%;min-height:60px;font-size:18px}
+#over{background:rgba(13,15,21,.93)}
+#over p{color:#cfd4e0}
+h3{font-size:17px;margin:0 0 6px}
+ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}.tiles{gap:4px}}
+</style>
+<script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1>흑과 백</h1><p>숫자는 끝까지 비밀, 보이는 건 색과 승패뿐</p></div></header>
+<main>
+<section>
+  <div class="box"><div id="top"><b id="who"></b><div id="sc"></div></div><p id="msg"></p></div>
+  <div id="priv"></div>
+  <div class="box" id="pub"></div>
+  <div class="row"><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>각자 0~8 숫자 타일 9장을 받아요. 짝수(0·2·4·6·8)는 <b>흑</b>, 홀수(1·3·5·7)는 <b>백</b> 타일이에요.</li>
+    <li>선이 타일 한 장을 몰래 내면, 상대는 그 <b>색만</b> 보고 자기 타일을 내요.</li>
+    <li>큰 수를 낸 사람이 1점. 같으면 무승부예요. <b>낸 숫자는 공개되지 않고</b> 승패만 알려줘요.</li>
+    <li>이긴 사람이 다음 라운드 선이에요. 비기면 선은 그대로예요.</li>
+    <li>9라운드 뒤 점수가 높으면 승리, 같으면 타일을 새로 받아 연장전. 이미 승부가 정해지면 일찍 끝나요.</li>
+  </ul>
+  <p class="note">더 지니어스 데스매치 규칙(나무위키 정리)을 따랐어요. 게임이 끝나면 재미로 서로 낸 숫자를 보여줘요.</p>
+</aside>
+</main>
+<div id="cover"><div><div class="bg" id="cvS"></div><h2 id="cvT"></h2><p id="cvP"></p><button class="go" id="cvB"></button></div></div>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="go" id="ovB" style="width:100%">새 게임</button></div></div>
+<script>
+{
+const PC=['#ef4444','#3b82f6'];
+let NAME=['빨강','파랑'];
+const $=id=>document.getElementById(id);
+const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는']}[t][has?0:1]);};
+const col=n=>n%2?'w':'k',CN={k:'흑',w:'백'};
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let S;
+
+function newGame(){S={extra:0,over:null,firstLead:0};newMatch();}
+function newMatch(){
+  Object.assign(S,{used:[[],[]],score:[0,0],round:1,leader:S.firstLead,plays:[],phase:'wait',who:0,pick:null,cur:[null,null],last:null});
+  startRound();
+}
+function startRound(){
+  SV('sv-bw',S);
+  const L=S.leader,F=1-L;S.cur=[null,null];S.phase='wait';render();
+  cover(L,`${S.round}라운드: ${j(NAME[L],'이')} 먼저 내요`,`${j(NAME[F],'은')} 화면을 보지 마세요.`,`${j(NAME[L],'이')} 볼게요`,()=>{S.phase='pick';S.who=L;S.pick=null;render();});
+}
+function donePick(){
+  const p=S.who,L=S.leader,F=1-L;S.cur[p]=S.pick;S.phase='wait';render();
+  if(p==L)cover(F,`${NAME[F]}에게 폰을 넘기세요`,`${j(NAME[L],'은')} 화면을 보지 마세요.`,`${j(NAME[F],'이')} 볼게요`,()=>{S.phase='pick';S.who=F;S.pick=null;render();});
+  else cover(-1,'둘 다 냈어요','폰을 가운데 두고 함께 보세요.','결과 보기',result);
+}
+function result(){
+  const v=S.cur,w=v[0]>v[1]?0:v[1]>v[0]?1:-1,L=S.leader;
+  v.forEach((x,p)=>S.used[p].push(x));
+  if(w>=0){S.score[w]++;}
+  S.plays.push({r:S.round,L,c:[col(v[0]),col(v[1])],v:[...v],w});
+  if(w>=0)S.leader=w;
+  S.last={w,L,c:[col(v[0]),col(v[1])]};S.phase='result';render();
+}
+function next(){
+  const d=Math.abs(S.score[0]-S.score[1]),left=9-S.round;
+  if(d>left||left==0){
+    if(S.score[0]==S.score[1]){S.extra++;return cover(-1,'동점! 연장전','타일 9장을 새로 받아 다시 해요.','연장전 시작',newMatch);}
+    const w=S.score[0]>S.score[1]?0:1;S.over={w};S.phase='over';SV('sv-bw',null);
+    try{parent!==self&&parent.postMessage({type:'result',game:'blackwhite',w},'*');}catch(e){}
+    return render();
+  }
+  S.round++;startRound();
+}
+function cover(p,t,d,b,fn){
+  $('cvS').style.background=p<0?`linear-gradient(90deg,#141519 50%,#f6f6f2 50%)`:PC[p];
+  $('cvT').textContent=t;$('cvP').textContent=d;$('cvB').textContent=b;
+  $('cover').style.display='grid';
+  $('cvB').onclick=()=>{$('cover').style.display='none';fn();};
+}
+const tile=(n,cls='',attr='')=>`<${attr?'button':'div'} class="t ${col(n)} ${cls}" ${attr}>${n}</${attr?'button':'div'}>`;
+const remain=p=>{const u=S.used[p].length;const k=S.plays.filter(h=>h.c[p]=='k').length;return{k:5-k,w:4-(u-k)};};
+function render(){
+  const ph=S.phase;
+  $('who').textContent=ph=='over'?'게임 끝':`${S.round}라운드`+(S.extra?` · 연장 ${S.extra}`:'')+` · 선: ${NAME[S.leader]}`;
+  $('sc').innerHTML=[0,1].map(p=>`<span style="background:${PC[p]}"></span>`).join('');
+  [...$('sc').children].forEach((e,p)=>e.textContent=`${NAME[p]} ${S.score[p]}`);
+  let pv='';
+  if(ph=='pick'){
+    const p=S.who,L=S.leader;
+    if(p!=L){const c=col(S.cur[L]);pv+=`<div class="box big"><div class="t ${c}">?</div><div><b>${j(NAME[L],'이')} 낸 타일</b><br>${CN[c]} 타일 (${c=='k'?'0·2·4·6·8 중 하나':'1·3·5·7 중 하나'})</div></div>`;}
+    pv+=`<div class="box"><p class="lbl">${NAME[p]}의 타일 <small>낼 타일을 누르세요</small></p>
+      <div class="tiles">${[0,1,2,3,4,5,6,7,8].map(n=>S.used[p].includes(n)?tile(n,'used'):tile(n,S.pick==n?'sel':'',`data-n="${n}" aria-label="${n}"`)).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="go" id="okP" ${S.pick==null?'disabled':''}>이 타일 내기</button></div></div>`;
+    $('msg').textContent=p==L?'먼저 낼 타일을 고르세요. 상대는 색만 봐요.':'상대 타일 색을 보고 고르세요.';
+  }else if(ph=='result'){
+    const{w,c}=S.last;
+    pv=`<div class="box" id="res"><div class="row" style="justify-content:center;gap:16px">${[0,1].map(p=>`<div><b style="color:${PC[p]}">${NAME[p]}</b><div class="t ${c[p]}" style="width:56px;margin:6px auto 0">?</div></div>`).join('')}</div>
+      <h2>${w<0?'무승부':NAME[w]+' 승리'}</h2><p class="note">숫자는 공개되지 않아요.</p><button class="go" id="nx" style="width:100%">다음</button></div>`;
+    $('msg').textContent='';
+  }else $('msg').textContent='';
+  $('priv').innerHTML=pv;
+  let pb=`<p class="lbl">남은 타일 <small>공개 정보</small></p><div class="cnt">${[0,1].map(p=>{const r=remain(p);return `<div><b style="color:${PC[p]}">${NAME[p]}</b><br>흑 ${r.k}장 · 백 ${r.w}장</div>`;}).join('')}</div>`;
+  if(S.plays.length)pb+=`<table style="margin-top:10px"><tr><th>R</th><th>선</th><th>${NAME[0]}</th><th>${NAME[1]}</th><th>승</th></tr>`+
+    S.plays.map(h=>`<tr><td>${h.r}</td><td>${NAME[h.L]}</td>${[0,1].map(p=>`<td><span class="dot ${h.c[p]}"></span>${S.over?' '+h.v[p]:''}</td>`).join('')}<td>${h.w<0?'-':NAME[h.w]}</td></tr>`).join('')+'</table>';
+  $('pub').innerHTML=pb;
+  if(S.over){
+    $('ovT').textContent=`${NAME[S.over.w]} 승리!`;$('ovT').style.color=PC[S.over.w];
+    $('ovP').textContent=`${NAME[0]} ${S.score[0]} : ${S.score[1]} ${NAME[1]} · 아래 표에서 서로 낸 숫자를 확인해 보세요.`;
+    $('over').style.display='grid';
+  }else $('over').style.display='none';
+}
+$('priv').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.n!=null){S.pick=+b.dataset.n;return render();}
+  if(b.id=='okP')return donePick();
+  if(b.id=='nx')return next();
+});
+let arm,t;$('newg').onclick=()=>{
+  if(arm||S.over){clearTimeout(t);arm=0;$('newg').textContent='새 게임';$('cover').style.display='none';SV('sv-bw',null);return newGame();}
+  arm=1;$('newg').textContent='한 번 더 누르면 새 게임';t=setTimeout(()=>{arm=0;$('newg').textContent='새 게임';},2500);
+};
+$('ovB').onclick=()=>{$('over').style.display='none';$('cover').style.display='none';newGame();};
+$('over').addEventListener('click',e=>{if(e.target.id=='over')$('over').style.display='none';});
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];render();
+  if($('cover').style.display=='grid'&&S.phase=='wait'){const L=S.leader,F=1-L;if(S.cur[0]==null&&S.cur[1]==null){$('cover').style.display='none';startRound();}}}});
+{const d=LD('sv-bw');if(d&&!d.over&&d.used){S=d;startRound();}else newGame();}
+}
+</script>
+</body>
+</html>
