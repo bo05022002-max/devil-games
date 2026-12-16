@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오목</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
+header div{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:400 36px/1.05 "Black Han Sans",sans-serif;margin:0}
+header p{margin:0;color:#a3aabb;font-size:15px}
+.emb header{display:none}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+section{display:grid;gap:8px;width:100%;max-width:560px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top b{font-size:20px;font-weight:900}
+#msg{margin:2px 0 0;color:var(--sub);min-height:1.55em}
+.row{display:flex;gap:8px}.row button{flex:1}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.9)}
+#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
+#over h2{font:400 34px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
+#over p{color:#cfd4e0;margin:0 0 18px}
+#over button{width:100%;min-height:56px;font-size:17px;margin-top:8px}
+h3{font-size:17px;margin:0 0 6px}ul{margin:0;padding-left:1.2em}li{margin:3px 0}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){header{padding:10px 14px}header p{display:none}h1{font-size:28px}main{padding:8px}}
+#bd{width:100%;aspect-ratio:1;touch-action:manipulation;display:block}
+.stone{font-size:0}
+
+</style>
+<script>if(self!==top)document.documentElement.classList.add("emb")</script>
+</head>
+<body>
+<header><div><h1>오목</h1><p>다섯 개를 한 줄로 먼저 놓으면 승리</p></div></header>
+<main>
+<section>
+  <div class="box"><div id="top"><b id="who"></b></div><p id="msg"></p></div>
+  <div class="box" style="padding:6px"><svg id="bd" role="grid" aria-label="오목판"></svg></div>
+  <div class="row"><button id="undo">무르기</button><button id="newg">새 게임</button></div>
+</section>
+<aside class="box">
+  <h3>규칙</h3>
+  <ul>
+    <li>15×15 판에서 흑이 먼저 둬요. 번갈아 한 수씩 둬요.</li>
+    <li>가로·세로·대각선으로 <b>5개 이상</b>을 한 줄로 이으면 승리예요. (집에서 하는 쉬운 규칙이라 금수는 없어요)</li>
+    <li>판이 다 차면 무승부예요.</li>
+  </ul>
+  <p class="note">점을 한 번 누르면 미리보기, 한 번 더 누르면 돌을 놓아요. 잘못 놓으면 무르기.</p>
+</aside>
+</main>
+<div id="over"><div><h2 id="ovT"></h2><p id="ovP"></p><button class="go" id="ovB">새 게임</button><button id="ovV">판 보기</button></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const j=(w,t)=>{const c=w.charCodeAt(w.length-1),has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+({'이':['이','가'],'은':['은','는']}[t][has?0:1]);};
+const SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LD=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const post=(game,w)=>{try{parent!==self&&parent.postMessage({type:'result',game,w},'*');}catch(e){}};
+function overShow(t,c,p){$('ovT').textContent=t;$('ovT').style.color=c;$('ovP').textContent=p;$('over').style.display='grid';}
+function twoTap(btn,fn){let arm=0,t;const lab=btn.textContent;btn.onclick=()=>{if(arm){clearTimeout(t);arm=0;btn.textContent=lab;return fn();}arm=1;btn.textContent='한 번 더 누르면 '+lab;t=setTimeout(()=>{arm=0;btn.textContent=lab;},2500);};}
+
+const N=15,PC=['#16181d','#f4f4f2'];let NAME=['흑','백'];
+let S,pre=-1;
+function newGame(){S={b:Array(N*N).fill(-1),turn:0,hist:[],over:null,win:[]};pre=-1;save();render();}
+function save(){SV('sv-gomoku',S.over?null:S);}
+function line(i,p){for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const L=[i];for(const s of[1,-1]){let r=(i/N|0)+dr*s,c=i%N+dc*s;
+  while(r>=0&&r<N&&c>=0&&c<N&&S.b[r*N+c]==p){L.push(r*N+c);r+=dr*s;c+=dc*s;}}if(L.length>=5)return L;}return null;}
+function place(i){const p=S.turn;S.b[i]=p;S.hist.push(i);pre=-1;const L=line(i,p);
+  if(L){S.over={w:p};S.win=L;save();render();post('gomoku',p);return overShow(`${NAME[p]} 승리!`,p?'#f4f4f2':'#9aa0a8',`${S.hist.length}수 만에 다섯 개를 이었어요.`);}
+  if(S.hist.length==N*N){S.over={w:-1};save();render();post('gomoku',-1);return overShow('무승부','#f5b83d','판이 다 찼어요.');}
+  S.turn=1-p;save();render();}
+function render(){
+  const G=100/(N+1),xy=i=>[(i%N+1)*G,((i/N|0)+1)*G];let h=`<rect width="100" height="100" rx="2" fill="#dcb46c"/><g stroke="#5a4222" stroke-width=".22">`;
+  for(let k=1;k<=N;k++)h+=`<line x1="${G}" y1="${k*G}" x2="${N*G}" y2="${k*G}"/><line x1="${k*G}" y1="${G}" x2="${k*G}" y2="${N*G}"/>`;
+  h+='</g>';for(const[r,c]of[[3,3],[3,11],[7,7],[11,3],[11,11]])h+=`<circle cx="${(c+1)*G}" cy="${(r+1)*G}" r=".7" fill="#5a4222"/>`;
+  const last=S.hist[S.hist.length-1];
+  S.b.forEach((v,i)=>{const[x,y]=xy(i);
+    if(v>=0)h+=`<circle cx="${x}" cy="${y}" r="${G*.44}" fill="${PC[v]}" stroke="${v?'#888':'#000'}" stroke-width=".25"/>`+(S.win.includes(i)?`<circle cx="${x}" cy="${y}" r="${G*.2}" fill="#ef4444"/>`:i==last?`<circle cx="${x}" cy="${y}" r="${G*.13}" fill="${v?'#16181d':'#f4f4f2'}"/>`:'');
+    else if(i==pre)h+=`<circle cx="${x}" cy="${y}" r="${G*.44}" fill="${PC[S.turn]}" opacity=".5"/>`;
+    h+=`<rect x="${x-G/2}" y="${y-G/2}" width="${G}" height="${G}" fill="transparent" data-i="${i}"/>`;});
+  $('bd').setAttribute('viewBox','0 0 100 100');$('bd').innerHTML=h;
+  $('who').innerHTML=S.over?'게임 끝':`<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${PC[S.turn]};border:1px solid #888;vertical-align:-3px"></span> ${NAME[S.turn]} 차례 · ${S.hist.length+1}수`;
+  $('msg').textContent=S.over?'':pre>=0?'한 번 더 누르면 놓아요.':'놓을 곳을 누르세요.';
+  $('undo').disabled=!S.hist.length||!!S.over;
+}
+$('bd').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t||S.over)return;const i=+t.dataset.i;if(S.b[i]>=0)return;
+  if(pre==i)place(i);else{pre=i;render();}});
+$('undo').onclick=()=>{if(!S.hist.length||S.over)return;const i=S.hist.pop();S.b[i]=-1;S.turn=1-S.turn;pre=-1;save();render();};
+twoTap($('newg'),newGame);
+$('ovB').onclick=()=>{$('over').style.display='none';newGame();};$('ovV').onclick=()=>$('over').style.display='none';
+addEventListener('message',e=>{const d=e.data;if(d&&d.type=='names'){NAME=[d.names[0],d.names[1]];render();}});
+{const d=LD('sv-gomoku');if(d&&d.b&&!d.over){S=d;render();}else newGame();}
+}
+</script>
+</body>
+</html>
