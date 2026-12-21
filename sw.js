@@ -1,4 +1,4 @@
-const V='dg-v5',F=['./','index.html','wallgo.html','omok.html','colorlink.html','gradation.html','blackwhite.html','gyeolhap.html','janggi12.html','indian.html','gomoku.html','connect4.html','chess.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const V='dg-v6',F=['./','index.html','wallgo.html','omok.html','colorlink.html','gradation.html','blackwhite.html','gyeolhap.html','janggi12.html','indian.html','gomoku.html','connect4.html','chess.html','duel/','duel/index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

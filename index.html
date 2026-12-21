@@ -19,6 +19,13 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#0d0f15;color:#eef0f6;font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+#home{min-height:100%;max-width:760px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));display:none;grid-template-rows:auto 1fr 1fr auto;gap:16px;text-align:center}
+.vsbtn{display:grid;align-content:center;justify-items:center;gap:6px;min-height:200px;border-radius:28px;text-decoration:none;color:#fff;padding:18px}
+.vsbtn b{font-weight:400;font-size:clamp(64px,16vmin,130px);line-height:1.1}.vsbtn strong{font:400 clamp(36px,8vmin,60px)/1.1 "Black Han Sans",sans-serif}.vsbtn small{font-size:17px}
+.dad{background:#24408e}.bro{background:#b83c0b}
+.phones,.tohome{color:#eef0f6;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;min-height:46px}
+.tohome{justify-self:start}
+.vsbtn:focus-visible,.phones:focus-visible,.tohome:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #menu{max-width:760px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));display:grid;gap:16px}
 h1{font:400 42px/1.05 "Black Han Sans",sans-serif;margin:0}
 h1 b{color:var(--red);font-weight:400}
@@ -45,9 +52,6 @@ button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:12p
 button:focus-visible,a.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cards{display:grid;gap:12px}
 h2.sec{margin:8px 0 -2px;color:#a3aabb;font-size:18px}
-a.kidlink{display:flex;align-items:center;gap:14px;text-decoration:none;color:#3b2a1a;background:linear-gradient(135deg,#ffd166,#ff9f6e);border-radius:18px;padding:14px 16px}
-a.kidlink b{font-size:44px;font-weight:400}a.kidlink span{flex:1;display:grid}a.kidlink strong{font:400 26px/1.1 "Black Han Sans",sans-serif}a.kidlink small{font-size:14px}a.kidlink i{font-style:normal;font-size:34px}
-a.kidlink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h2.sec small{font-size:13px;font-weight:400;margin-left:6px}
 a.card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 a.card:hover{border-color:var(--gold)}
@@ -71,8 +75,15 @@ iframe{flex:1;width:100%;border:0;background:#eceef3}
 </style>
 </head>
 <body>
+<div id="home">
+  <h1><b>누구랑</b> 대결할까?</h1>
+  <a class="vsbtn dad" href="#dad"><b aria-hidden="true">👨‍👦</b><strong>아빠와 대결</strong><small>오목·체스·벽바둑 등 두뇌 게임 11개</small></a>
+  <a class="vsbtn bro" href="duel/"><b aria-hidden="true">👦⚡👦</b><strong>형 동생 대결</strong><small>패드 한 대로 마주 보고, 동시에!</small></a>
+  <a class="phones" href="kids/">📱📱 폰 두 대로 하기 · 🤖 로봇이랑 하기</a>
+</div>
 <div id="menu">
-  <h1><b>둘이</b> 하는 두뇌 게임</h1>
+  <a class="tohome" href="#">← 처음으로</a>
+  <h1><b>아빠와</b> 대결</h1>
   <div class="box">
     <h2>플레이어</h2>
     <div class="names">
@@ -87,7 +98,6 @@ iframe{flex:1;width:100%;border:0;background:#eceef3}
     <div class="bars" id="bars"></div>
     <div class="foot"><small id="draws"></small><button id="reset">전적 초기화</button></div>
   </div>
-  <a class="kidlink" href="kids/"><b aria-hidden="true">🧸</b><span><strong>꼬마 게임</strong><small>5살·7살용 · 폰 두 대로 같이, 또는 로봇이랑</small></span><i aria-hidden="true">›</i></a>
   <div class="cards">
     <h2 class="sec">쉬운 게임 <small>처음 하기 좋아요</small></h2>
     <a class="card" href="#gomoku">
@@ -191,13 +201,13 @@ function sendNames(){
 fr.addEventListener('load',sendNames);
 function open(k,o){
   order=o;cur=k;save('dg-cur',{k,o});$('pick').style.display='none';
-  $('menu').style.display='none';$('play').style.display='flex';
+  $('home').style.display=$('menu').style.display='none';$('play').style.display='flex';
   $('gname').textContent=G[k].t;$('toast').textContent='';
   fr.src=G[k].f;
 }
 function route(){
   const k=location.hash.slice(1),g=G[k];
-  if(!g){cur='';save('dg-cur',null);fr.src='about:blank';$('play').style.display='none';$('pick').style.display='none';$('menu').style.display='grid';drawRec();return;}
+  if(!g){cur='';save('dg-cur',null);fr.src='about:blank';$('play').style.display='none';$('pick').style.display='none';$('menu').style.display=k=='dad'?'grid':'none';$('home').style.display=k=='dad'?'none':'grid';scrollTo(0,0);drawRec();return;}
   if(cur==k)return;
   if(!g.c)return open(k,[0,1]);
   $('pkT').textContent=g.t;
@@ -205,7 +215,7 @@ function route(){
   for(const i of[0,1]){const b=$('pk'+i);b.textContent=`${nm(i)} → ${g.c[0]}`;b.style.background=g.fc[0];b.style.border=k=='omok'||k=='gomoku'||k=='chess'?'2px solid #555':'0';b.style.color=g.tc||'#fff';b.onclick=()=>open(k,i?[1,0]:[0,1]);}
   $('pick').style.display='grid';
 }
-$('pkX').onclick=()=>{location.hash='';};
+$('pkX').onclick=()=>{location.hash='dad';};
 addEventListener('message',e=>{
   const d=e.data;if(!d||d.type!='result'||!rec[d.game]||e.source!==fr.contentWindow)return;
   if(d.w<0){rec[d.game][2]++;$('toast').textContent='무승부! 전적에 기록했어요';}
@@ -235,7 +245,7 @@ function celebrate(win){
 let barm=0,bt;
 $('back').onclick=()=>{
   const b=$('back');
-  if(barm){clearTimeout(bt);barm=0;b.textContent='← 게임 목록';location.hash='';return;}
+  if(barm){clearTimeout(bt);barm=0;b.textContent='← 게임 목록';location.hash='dad';return;}
   barm=1;b.textContent='한 번 더 누르면 나가요';bt=setTimeout(()=>{barm=0;b.textContent='← 게임 목록';},2500);
 };
 addEventListener('hashchange',route);
