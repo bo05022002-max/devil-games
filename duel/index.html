@@ -111,7 +111,7 @@ body.picking #swap{display:block}body.picking #time{display:none}body.picking #m
 .feet{flex:1.5;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.feet button{border-radius:26px;background:var(--c);box-shadow:inset 0 -10px 0 var(--cd);font-size:clamp(60px,16vmin,140px);line-height:1}.feet .r{transform:scaleX(-1)}.feet .off{opacity:.4}
 .stopb{position:absolute;inset:0 14px 14px;width:calc(100% - 28px);border-radius:32px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin}.stopb b{font-weight:400;font-size:clamp(70px,18vmin,150px);line-height:1}
 .gauge{position:relative;width:86%;height:clamp(44px,9vmin,80px);border-radius:16px;background:linear-gradient(90deg,#d92f3a,#ffc933 35%,#15a34a 47% 53%,#ffc933 65%,#d92f3a)}.gauge i{position:absolute;top:-10px;bottom:-10px;width:14px;margin-left:-7px;border-radius:7px;background:var(--ink);border:3px solid #fff;left:0}.gauge u{position:absolute;left:50%;top:0;bottom:0;border-left:4px solid #fff;margin-left:-2px}
-@media(min-width:600px){#games{grid-template-columns:repeat(3,1fr)}#games>:last-child{grid-column:2}}
+@media(min-width:600px){#games{grid-template-columns:repeat(3,1fr)}#games>:last-child:nth-child(3n+2){grid-column:2}}
 #hk{position:fixed;inset:0;z-index:2;display:none;touch-action:none}
 #arena{z-index:1}
 body.hockey #hk{z-index:0}body.hockey #arena{pointer-events:none}body.hockey #s0,body.hockey #s1{background:none}body.hockey #quit{background:var(--ink)}
@@ -445,6 +445,39 @@ golf:{env:['wind','ice'],e:'⛳',t:'미니 골프',how:'뒤로 당겼다 놓아�
         F.dot(b.x,b.y,r,'#fff',COL[p]);if(!b.n&&!f){const k=(performance.now()/1100)%1;x.globalAlpha=1-k;x.font=U*.09+'px sans-serif';x.fillStyle='#000';x.fillText('👇',b.x+U*.09,b.y+k*U*.06);x.globalAlpha=1;}
         x.restore();}});
   return()=>{};}},
+balance:{env:['wind','fast'],e:'🎪',t:'균형잡기',how:'넘어지려고 하면 반대쪽을 눌러요!',setup(){
+  const F=field(),{x,W,H,U}=F,h=H/2,T=88,L=Math.min((h-T)*.62,U*.5),z=Math.min(L*.5,U*.17),px=W/2,py=h-(h-T)*.1,LIM=1;F.latest=true;
+  /* 흔들리는 때와 방향은 미리 정해서 두 사람에게 똑같이 */
+  const K=[];for(let t=.25;t<60;t+=1+Math.random()*.9)K.push([t,(Math.random()<.5?-1:1)*(.28+Math.random()*.2+t*.03)]);
+  const M=[0,1].map(()=>({a:0,w:0,u:0}));let t=0,i=0;hockeyState={M};
+  F.run(dt=>{t+=dt;let kick=0;while(K[i]&&K[i][0]<=t)kick+=K[i++][1];const G=(.9+t*.12)*(is('fast')?1.6:1);
+      M.forEach((m,p)=>{const f=F.fin[p];m.u=f?((p?W-f.x:f.x)<W/2?-1:1):0;m.w+=kick+(G*Math.sin(m.a)+m.u*5.2+wind()*.3-m.w*.9)*dt;m.a+=m.w*dt;});
+      const o=M.map(m=>Math.abs(m.a)>LIM);if(o[0]||o[1])return o[0]&&o[1]?-1:o[0]?1:0;if(t>50)return -1;},
+    ()=>{for(const p of[0,1]){const m=M[p],bad=Math.abs(m.a)>.55;F.half(p,()=>{x.fillStyle=bad?'#ffd0d0':p?'#d3eaff':'#ffe3cc';x.fillRect(0,0,W,h);
+        for(const d of[-1,1]){const on=m.u==d;x.globalAlpha=on?1:.45;x.fillStyle=COL[p];x.beginPath();x.roundRect(d<0?12:W-12-W*.2,T+(h-T)*.3,W*.2,(h-T)*.55,24);x.fill();x.fillStyle='#fff';const cx=d<0?12+W*.1:W-12-W*.1,cy=T+(h-T)*.575,q=U*.045;x.beginPath();x.moveTo(cx+d*q,cy);x.lineTo(cx-d*q*.7,cy-q);x.lineTo(cx-d*q*.7,cy+q);x.fill();x.globalAlpha=1;}
+        x.strokeStyle='#20305c';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(W*.26,py+16);x.lineTo(W*.74,py+16);x.stroke();
+        x.save();x.translate(px,py);x.rotate(m.a);x.strokeStyle='#8a5a33';x.lineWidth=12;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L+z*.4);x.stroke();x.strokeStyle=COL[p];x.lineWidth=10;x.beginPath();x.moveTo(-z*1.1,-L+z*.55);x.lineTo(z*1.1,-L+z*.55);x.stroke();
+        F.dot(-z*1.1,-L+z*.55,z*.16,'#ffc933');F.dot(z*1.1,-L+z*.55,z*.16,'#ffc933');x.font=z+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(who[p],0,-L);x.restore();F.dot(px,py,14,'#20305c');});}});
+  return()=>{};}},
+stack:{env:['wind','fast'],e:'🧱',t:'블록 쌓기',how:'딱 맞을 때 눌러서 8층까지 쌓아요!',setup(){
+  const F=field(),{x,W,H,U}=F,h=H/2,T=88,GOAL=8,bh=(h-T-10)/(GOAL+3),W0=U*.36,A=Math.min(W*.42,U*.55)-W0*.35,base=h-10,FALL=.28,C=['#e0525c','#ff8a3d','#e3b20f','#3fa564','#2f9bff','#5a74dc','#a05ad0','#e36aa8'];
+  const side=[...Array(200)].map(()=>rnd(2)?1:-1);
+  const M=[0,1].map(()=>({b:[{x:W/2,w:W0}],n:0,t:0,d:0,dx:0,bad:0}));let t=0;count(0,`0/${GOAL}`);count(1,`0/${GOAL}`);
+  const drift=()=>wind()*U*.07,cx=m=>W/2-side[m.n]*A*Math.cos(m.t*(is('fast')?3.3:2.1)*(1+(m.b.length-1)*.05));hockeyState={M,cx,drift};
+  F.down=p=>{const m=M[p];if(m.d||m.t<.12)return;m.d=.0001;m.dx=cx(m);tone([500],.04,'triangle',.2);};
+  F.run(dt=>{t+=dt;M.forEach((m,p)=>{m.bad=Math.max(0,m.bad-dt);if(!m.d){m.t+=dt;return;}m.d+=dt;if(m.d<FALL)return;
+        const a=m.b[m.b.length-1],X=m.dx+drift(),o=X-a.x,w=a.w-Math.abs(o);m.d=0;m.t=0;m.n++;
+        if(w<U*.02){m.bad=.6;tone([260,180],.12,'triangle');return;}
+        /* 거의 맞으면 그대로, 아니면 삐져나온 만큼 좁아짐. 너무 좁아지지는 않게 */
+        const ok=Math.abs(o)<a.w*.1;m.b.push(ok?{x:a.x,w:a.w}:{x:a.x+o/2,w:Math.max(U*.12,w)});count(p,`${m.b.length-1}/${GOAL}`);tone(ok?[880,1175]:[620],.06);});
+      const e=M.map(m=>m.b.length>GOAL);if(e[0]||e[1])return e[0]&&e[1]?-1:e[0]?0:1;if(t>60){const q=M.map(m=>m.b.length);return q[0]==q[1]?-1:q[0]>q[1]?0:1;}},
+    ()=>{for(const p of[0,1]){const m=M[p];F.half(p,()=>{x.fillStyle=m.bad?'#ffd0d0':p?'#d3eaff':'#ffe3cc';x.fillRect(0,0,W,h);
+        const gl=base-bh*(GOAL+1);x.strokeStyle='#20305c66';x.lineWidth=4;x.setLineDash([12,12]);x.beginPath();x.moveTo(W/2-U*.4,gl);x.lineTo(W/2+U*.4,gl);x.stroke();x.setLineDash([]);
+        const blk=(X,y,w,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(X-w/2,y+1,w,bh-2,7);x.fill();x.fillStyle='#ffffff40';x.fillRect(X-w/2+5,y+4,w-10,bh*.2);};
+        m.b.forEach((b,i)=>blk(b.x,base-bh*(i+1),b.w,i?C[(i-1)%8]:'#20305c'));const a=m.b[m.b.length-1],top=base-bh*(m.b.length+1),y0=Math.max(T,top-bh*1.6),q=m.d/FALL,X=m.d?m.dx+drift()*q:cx(m);
+        blk(X,y0+(top-y0)*q*q,a.w,C[(m.b.length-1)%8]);
+        x.font=U*.09+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(who[p],W*.08,base-U*.06);});}});
+  return()=>{};}},
 };
 let hockeyState=null;
 /* 한 판을 같이 쓰는 게임용 판: 손가락은 처음 누른 반쪽의 주인 것 */
@@ -452,7 +485,7 @@ const COL=['#ff8a3d','#2f9bff'];
 function field(){
   const cv=$('hk'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,D=Math.min(2,devicePixelRatio||1),U=Math.min(W,H*.75),fin=[null,null],k=token,J=U*.09;
   cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';cv.style.display='block';x.setTransform(D,0,0,D,0,0);document.body.classList.add('hockey');
-  cv.onpointerdown=e=>{const p=e.clientY<H/2?1:0;if(!fin[p])fin[p]={id:e.pointerId,ox:e.clientX,oy:e.clientY,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY};};
+  cv.onpointerdown=e=>{const p=e.clientY<H/2?1:0;if(live&&F.down)F.down(p);if(!fin[p]||F.latest)fin[p]={id:e.pointerId,ox:e.clientX,oy:e.clientY,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY};};
   cv.onpointermove=e=>{for(const f of fin)if(f&&f.id==e.pointerId){f.x=e.clientX;f.y=e.clientY;const dx=f.x-f.sx,dy=f.y-f.sy,d=Math.hypot(dx,dy);if(d>J){f.sx=f.x-dx/d*J;f.sy=f.y-dy/d*J;}}};
   cv.onpointerup=cv.onpointercancel=e=>{for(const p of[0,1])if(fin[p]&&fin[p].id==e.pointerId){const f=fin[p];fin[p]=null;if(e.type=='pointerup'&&F.up&&live)F.up(p,f);}};
   cleanup=()=>{document.body.classList.remove('hockey');cv.style.display='none';};
@@ -462,6 +495,7 @@ function field(){
     dot(X,Y,r,c,edge){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=c;x.fill();if(edge){x.strokeStyle=edge;x.lineWidth=4;x.stroke();}},
     face(p,X,Y,z){x.save();x.translate(X,Y);if(p)x.rotate(Math.PI);x.font=z+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(who[p],0,z*.06);x.restore();},
     emo(p,c,X,Y,z){x.save();x.translate(X,Y);if(p)x.rotate(Math.PI);x.font=z+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(c,0,z*.06);x.restore();},
+    half(p,f){x.save();if(p){x.translate(W,H/2);x.rotate(Math.PI);}else x.translate(0,H/2);x.beginPath();x.rect(0,0,W,H/2);x.clip();f();x.restore();},
     sticks(){fin.forEach(f=>{if(!f)return;x.globalAlpha=.35;F.dot(f.sx,f.sy,J,'#fff');F.dot(f.x,f.y,J*.45,'#20305c');x.globalAlpha=1;});},
     run(step,draw){let last=0;const f=t=>{if(k!=token)return;const dt=last?Math.min(.034,(t-last)/1000):0;last=t;
       if(live&&dt)for(let i=0;i<5;i++){const w=step(dt/5);if(w!==undefined){draw();return roundEnd(w);}}
