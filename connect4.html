@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="compat.js"></script>
 <title>사목</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root{color-scheme:light dark;--bg:#eceef3;--ink:#151821;--sub:#545b6c;--card:#fff;--line:#d6d9e2;--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f15;--ink:#eef0f6;--sub:#a3aabb;--card:#171a23;--line:#2a2f3d}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
@@ -27,7 +29,7 @@ button{font:700 15px "Noto Sans KR",sans-serif;min-height:46px;border-radius:10p
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.35;cursor:default}
 .go{background:var(--red);border-color:var(--red);color:#fff}
-#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.9)}
+#over{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.9)}
 #over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
 #over h2{font:400 34px/1.15 "Black Han Sans",sans-serif;margin:0 0 10px}
 #over p{color:#cfd4e0;margin:0 0 18px}

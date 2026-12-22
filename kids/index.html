@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<script src="../compat.js"></script>
 <title>둘이 하는 꼬마 게임</title>
 <meta name="theme-color" content="#ffb703">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -74,9 +75,9 @@ button:disabled{opacity:.4}
 @keyframes up{to{transform:translateY(calc(-58vh - 220px))}}
 .boom{position:absolute;font-size:60px;pointer-events:none;animation:bm .4s forwards}
 @keyframes bm{to{transform:scale(1.8);opacity:0}}
-#count{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;color:#fff;text-shadow:0 4px 0 #2f6bc4;pointer-events:none}
+#count{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:140px;color:#fff;text-shadow:0 4px 0 #2f6bc4;pointer-events:none}
 .bar{height:16px;background:#fff;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
-#ov{position:fixed;inset:0;background:rgba(59,42,26,.82);display:none;place-items:center;z-index:20;padding:20px}
+#ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(59,42,26,.82);display:none;place-items:center;z-index:20;padding:20px}
 #ov>div{background:var(--bg);border-radius:28px;padding:22px;max-width:440px;width:100%;display:grid;gap:14px;text-align:center}
 .fx{position:fixed;font-size:40px;pointer-events:none;z-index:30;animation:fly 1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.6);opacity:0}}

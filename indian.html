@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="compat.js"></script>
 <title>인디언 포커</title>
 <meta name="claude:search" content="폰 한 대로 둘이 하는 인디언 포커. 내 카드는 못 보고 상대 카드만 보면서 칩을 걸어요. 1~10 카드 20장, 칩 30개씩, 콜·레이즈·다이. 10을 들고 죽으면 벌칙 10칩. 더 지니어스 데스매치 스타일 심리전.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root{color-scheme:light dark;--bg:#eceef3;--ink:#151821;--sub:#545b6c;--card:#fff;--line:#d6d9e2;--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f15;--ink:#eef0f6;--sub:#a3aabb;--card:#171a23;--line:#2a2f3d}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 header{background:#0d0f15;color:#eef0f6;padding:14px 18px;border-bottom:4px solid #eef0f6}
@@ -43,7 +45,7 @@ button:disabled{opacity:.35;cursor:default}
 .blu{background:var(--blue);border-color:var(--blue);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--sub);font-weight:400}
-#cover,#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px}
+#cover,#over{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;z-index:9;padding:20px}
 #cover{background:#0d0f15}#over{background:rgba(13,15,21,.93)}
 #cover>div,#over>div{max-width:420px;width:100%;text-align:center;color:#eef0f6}
 #cover .bg{width:100px;height:100px;border-radius:50%;margin:0 auto 18px}

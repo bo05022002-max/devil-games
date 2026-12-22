@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="compat.js"></script>
 <title>벽바둑 Ⅱ</title>
 <meta name="claude:search" content="두 사람이 한 화면에서 번갈아 두는 7×7 벽바둑 Ⅱ 보드게임. 말을 누르면 갈 수 있는 칸이 점으로 표시되고, 이동한 뒤 벽을 세울 수 있는 면이 깜빡이는 선으로 표시된다. 사각 말은 직선 1~2칸, 원형 말은 ㄱ자로 움직이며 벽으로 더 넓은 영역을 차지하면 이긴다. 데블스 플랜 스타일의 영역 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#ffffff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root{color-scheme:light dark;--bg:#eceef3;--ink:#151821;--sub:#545b6c;--card:#ffffff;--line:#d6d9e2;--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f15;--ink:#eef0f6;--sub:#a3aabb;--card:#171a23;--line:#2a2f3d}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -58,7 +60,7 @@ h2{font-size:17px;margin:0 0 8px}
 ul{margin:0;padding-left:1.2em}li{margin:3px 0}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
 .legend span{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-#over{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
+#over{position:absolute;top:0;right:0;bottom:0;left:0;display:none;place-items:center;pointer-events:none}
 #over div{pointer-events:auto;background:rgba(13,15,21,.92);color:#fff;border-radius:16px;padding:22px 28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #over b{display:block;font:400 38px/1.1 "Black Han Sans",sans-serif;margin-bottom:6px}
 #over p{margin:0 0 14px;color:#cfd4e0}

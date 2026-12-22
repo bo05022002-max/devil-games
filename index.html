@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="compat.js"></script>
 <title>둘이 하는 두뇌 게임</title>
 <meta name="claude:search" content="폰 한 대로 둘이 번갈아 하는 두뇌 게임 모음. 닉네임 두 개를 정하고 벽바둑 2, 포인트 오목, 컬러 링크 중 하나를 골라 하면 이긴 판이 전적판에 쌓인다. 어두운 바탕에 빨강과 파랑 카드로 된 게임 선택 화면. 데블스 플랜 스타일 게임 모음.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +22,7 @@ html,body{height:100%}
 body{margin:0;background:#0d0f15;color:#eef0f6;font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 #home{min-height:100%;max-width:760px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));display:none;grid-template-rows:auto 1fr 1fr auto;gap:16px;text-align:center}
 .vsbtn{display:grid;align-content:center;justify-items:center;gap:6px;min-height:200px;border-radius:28px;text-decoration:none;color:#fff;padding:18px}
-.vsbtn b{font-weight:400;font-size:clamp(64px,16vmin,130px);line-height:1.1}.vsbtn strong{font:400 clamp(36px,8vmin,60px)/1.1 "Black Han Sans",sans-serif}.vsbtn small{font-size:17px}
+.vsbtn b{font-weight:400;font-size:max(64px,min(16vmin,130px));line-height:1.1}.vsbtn strong{font:400 max(36px,min(8vmin,60px))/1.1 "Black Han Sans",sans-serif}.vsbtn small{font-size:17px}
 .dad{background:#24408e}.bro{background:#b83c0b}
 .phones,.tohome{color:#eef0f6;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;min-height:46px}
 .tohome{justify-self:start}
@@ -59,17 +60,17 @@ a.card svg{width:96px;height:96px;border-radius:12px}
 a.card h3{font:400 26px/1.1 "Black Han Sans",sans-serif;margin:0 0 4px}
 a.card p{margin:0;color:var(--sub);font-size:14px}
 a.card span{display:inline-block;margin-top:6px;font-size:13px;color:var(--gold);font-weight:700}
-#pick{position:fixed;inset:0;display:none;place-items:center;background:rgba(13,15,21,.94);z-index:5;padding:20px}
+#pick{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;background:rgba(13,15,21,.94);z-index:5;padding:20px}
 #pick div{max-width:420px;width:100%;text-align:center}
 #pick h2{font-size:30px}
 #pick p{color:var(--sub);margin:0 0 18px}
 #pick .two{display:grid;gap:10px}
 #pick .two button{min-height:64px;font-size:20px;color:#fff;border:0}
-#play{display:none;position:fixed;inset:0;flex-direction:column;background:#0d0f15}
+#play{display:none;position:fixed;top:0;right:0;bottom:0;left:0;flex-direction:column;background:#0d0f15}
 #bar{padding-top:max(6px,env(safe-area-inset-top))!important;display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}
 #bar b{font:400 20px "Black Han Sans",sans-serif}
 #toast{margin-left:auto;font-weight:900;color:var(--gold);font-size:14px;text-align:right}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#fx{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:20}
 iframe{flex:1;width:100%;border:0;background:#eceef3}
 @media(max-width:600px){h1{font-size:32px}.br{grid-template-columns:78px 28px 1fr 28px}}
 </style>

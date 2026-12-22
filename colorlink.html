@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="compat.js"></script>
 <title>컬러 링크</title>
 <meta name="claude:search" content="폰 한 대로 둘이 번갈아 하는 컬러 링크. 칸 판에 알파벳 색 말을 두 개씩 놓으며, 같은 글자끼리 겹치지 않는 6칸 이상의 길로 이어질 수 있어야 한다. 이을 수 없다고 보면 불가능을 선언하고, 상대는 손가락으로 길을 그어 증명한다. 넘버링크 퍼즐을 둘이 겨루는 데블스 플랜 스타일 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root{color-scheme:light dark;--bg:#eceef3;--ink:#151821;--sub:#545b6c;--card:#fff;--line:#d6d9e2;--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f15;--ink:#eef0f6;--sub:#a3aabb;--card:#171a23;--line:#2a2f3d}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -45,7 +47,7 @@ button.warn{background:#151821;color:#fff;border-color:#151821}
 :root[data-theme=dark] button.warn{background:#eef0f6;color:#151821}
 #choose{display:none;text-align:center}
 #choose h2{font:400 26px "Black Han Sans",sans-serif;margin:0 0 6px}
-#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;background:rgba(13,15,21,.92);padding:20px}
+#over{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;z-index:9;background:rgba(13,15,21,.92);padding:20px}
 #over div{max-width:400px;width:100%;text-align:center;color:#fff}
 #over h2{font:400 38px/1.1 "Black Han Sans",sans-serif;margin:0 0 8px}
 #over p{color:#cfd4e0;margin:0 0 16px}

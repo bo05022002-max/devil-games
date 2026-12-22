@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="compat.js"></script>
 <title>결합</title>
 <meta name="claude:search" content="폰 한 대로 둘이 하는 결합 게임. 모양·도형 색·배경 색이 다른 그림 9장에서 세 속성이 모두 같거나 모두 다른 세 장을 찾아 먼저 버튼을 누르고 합을 외친다. 더 이상 합이 없으면 결을 외쳐 3점. 더 지니어스 스타일 순발력 카드 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eceef3,#0d0f15);--ink:light-dark(#151821,#eef0f6);--sub:light-dark(#545b6c,#a3aabb);--card:light-dark(#fff,#171a23);--line:light-dark(#d6d9e2,#2a2f3d);--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+:root{color-scheme:light dark;--bg:#eceef3;--ink:#151821;--sub:#545b6c;--card:#fff;--line:#d6d9e2;--red:#ef4444;--blue:#3b82f6;--gold:#f5b83d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f15;--ink:#eef0f6;--sub:#a3aabb;--card:#171a23;--line:#2a2f3d}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -46,7 +48,7 @@ button:disabled{opacity:.35;cursor:default}
 select{font:700 15px "Noto Sans KR";min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 #calls{font-size:14px;color:var(--sub)}
 #calls b{color:var(--ink)}
-#over{position:fixed;inset:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.93)}
+#over{position:fixed;top:0;right:0;bottom:0;left:0;display:none;place-items:center;z-index:9;padding:20px;background:rgba(13,15,21,.93)}
 #over>div{max-width:400px;width:100%;text-align:center;color:#eef0f6}
 #over h2{font:400 34px "Black Han Sans",sans-serif;margin:0 0 8px}
 #over p{color:#cfd4e0}
